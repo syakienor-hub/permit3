@@ -71,6 +71,8 @@
                     'permit' => $permit,
                     'successUrl' => $successUrl,
                     'cancelUrl' => $cancelUrl,
+                    'pdfViewUrl' => $pdfViewUrl,
+                    'pdfDownloadUrl' => $pdfDownloadUrl,
                 ])
             @endif
         </div>

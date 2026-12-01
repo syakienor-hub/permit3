@@ -122,6 +122,12 @@ Route::middleware(['throttle:10,1'])->group(function () {
 Route::get('/ajukan-permit/sukses/{permit}', [\App\Http\Controllers\Public\PermitController::class, 'success'])
     ->middleware('signed')
     ->name('public.permits.success');
+Route::get('/ajukan-permit/{permit}/pdf', [\App\Http\Controllers\Public\PermitPdfController::class, 'viewPdf'])
+    ->middleware(['signed', 'throttle:30,1'])
+    ->name('public.permits.pdf');
+Route::get('/ajukan-permit/{permit}/pdf/download', [\App\Http\Controllers\Public\PermitPdfController::class, 'downloadPdf'])
+    ->middleware(['signed', 'throttle:30,1'])
+    ->name('public.permits.pdf.download');
 Route::get('/ajukan-permit/{permit}/batalkan', [\App\Http\Controllers\Public\CancellationController::class, 'show'])
     ->middleware(['signed', 'throttle:10,1'])
     ->name('public.permits.cancel.show');

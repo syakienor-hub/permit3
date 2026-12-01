@@ -51,10 +51,22 @@
         </div>
     </div>
 
-    <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+    <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
         <a href="{{ $successUrl }}" class="px-5 py-2.5 rounded-xl bg-inka-navy text-white text-sm font-semibold text-center hover:opacity-90 transition-opacity">
             Lihat Detail Permit
         </a>
+        @isset($pdfViewUrl)
+            <a href="{{ $pdfViewUrl }}" target="_blank" rel="noopener"
+               class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 text-center hover:bg-gray-50 transition-colors">
+                Lihat PDF
+            </a>
+        @endisset
+        @isset($pdfDownloadUrl)
+            <a href="{{ $pdfDownloadUrl }}"
+               class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 text-center hover:bg-gray-50 transition-colors">
+                Unduh PDF
+            </a>
+        @endisset
         @if(!in_array($permit->status, ['Closed', 'Cancelled']))
             <a href="{{ $cancelUrl }}" class="px-5 py-2.5 rounded-xl border border-red-200 text-sm font-semibold text-red-600 text-center hover:bg-red-50 transition-colors">
                 Batalkan Permit

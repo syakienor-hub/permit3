@@ -40,6 +40,8 @@ class PermitStatusController extends Controller
             'permit' => $permit,
             'successUrl' => URL::signedRoute('public.permits.success', ['permit' => $permit->id]),
             'cancelUrl' => URL::signedRoute('public.permits.cancel.show', ['permit' => $permit->id]),
+            'pdfViewUrl' => URL::signedRoute('public.permits.pdf', ['permit' => $permit->id]),
+            'pdfDownloadUrl' => URL::signedRoute('public.permits.pdf.download', ['permit' => $permit->id]),
         ]);
     }
 
