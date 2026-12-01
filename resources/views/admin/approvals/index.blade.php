@@ -140,6 +140,7 @@
                                         badge-class="bg-red-50 text-red-700 border-red-200/70"
                                         :label="str_starts_with($permit->status, 'Review') ? 'Menunggu ' . $permit->status : $permit->status" />
                                 @endif
+                                <x-permit-overdue-badge :permit="$permit" class="ml-1" />
                             </td>
                             <td class="whitespace-nowrap">
                                 <x-permit-tanggal :permit="$permit" />
@@ -169,11 +170,14 @@
                 <a href="/admin/approvals/{{ $permit->id }}" class="block px-4 py-4 active:bg-orange-50/50">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="font-semibold text-inka-navy text-sm">{{ $permit->no_permit }}</span>
-                        @if($permit->status === $config['expectedStatus'])
-                            <x-permit-status-badge :status="$permit->status" label="Menunggu Anda" class="shrink-0" />
-                        @else
-                            <x-permit-status-badge :status="$permit->status" class="shrink-0" />
-                        @endif
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            @if($permit->status === $config['expectedStatus'])
+                                <x-permit-status-badge :status="$permit->status" label="Menunggu Anda" class="shrink-0" />
+                            @else
+                                <x-permit-status-badge :status="$permit->status" class="shrink-0" />
+                            @endif
+                            <x-permit-overdue-badge :permit="$permit" />
+                        </div>
                     </div>
                     <p class="text-sm text-gray-800 font-medium truncate">{{ $permit->nama_pekerjaan }}</p>
                     <p class="text-xs text-gray-400 mt-0.5 truncate">{{ optional($permit->user)->name ?? $permit->divisi_pengaju ?? '—' }} &middot; {{ $permit->lokasi ?? '—' }}</p>

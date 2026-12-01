@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\Permit;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -51,3 +53,20 @@ Artisan::command('permit:test-email {role=staff} {site?}', function ($role, $sit
     $this->info('Email tes terkirim ke: ' . implode(', ', $recipients));
     $this->info('Contoh permit: ' . $permit->no_permit);
 })->purpose('Kirim email tes notifikasi permit masuk ke staff/manager HSE');
+
+/*
+ * Tutup otomatis permit Active yang masa pengerjaannya sudah lewat.
+ * tanggal_selesai dianggap inklusif: permit baru ditutup setelah tanggal itu lewat.
+ */
+Artisan::command('permits:close-expired', function () {
+    $closed = Permit::where('status', 'Active')
+        ->whereDate('tanggal_selesai', '<', today())
+        ->update([
+            'status'    => 'Closed',
+            'closed_at' => now(),
+        ]);
+
+    $this->info("Permit ditutup otomatis: {$closed}");
+})->purpose('Tutup otomatis permit Active yang sudah lewat tanggal selesai');
+
+Schedule::command('permits:close-expired')->dailyAt('00:05')->withoutOverlapping();

@@ -32,8 +32,8 @@ class PermitController extends Controller
             'lokasi'           => 'required|string|max:255',
             'penanggung_jawab' => 'nullable|string|max:255',
             'telepon'          => 'nullable|string|max:50',
-            'tanggal_mulai'    => 'nullable|date',
-            'tanggal_selesai'  => 'nullable|date|after_or_equal:tanggal_mulai',
+            'tanggal_mulai'    => 'required|date',
+            'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
             'tanda_tangan'     => 'required|string',
         ]);
 

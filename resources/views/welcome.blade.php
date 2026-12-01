@@ -721,6 +721,7 @@
                                 </td>
                                 <td class="whitespace-nowrap">
                                     <x-permit-status-badge :status="$permit->status" />
+                                    <x-permit-overdue-badge :permit="$permit" class="ml-1" />
                                 </td>
                                 <td class="text-right whitespace-nowrap">
                                     <button type="button"
@@ -757,7 +758,10 @@
                     <button type="button" @click="openModal({{ json_encode($mPayload) }})" class="block w-full text-left px-4 py-4 active:bg-blue-50/50">
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="font-bold text-inka-navy text-sm">{{ $permit->no_permit }}</span>
-                            <x-permit-status-badge :status="$permit->status" class="shrink-0" />
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <x-permit-status-badge :status="$permit->status" class="shrink-0" />
+                                <x-permit-overdue-badge :permit="$permit" />
+                            </div>
                         </div>
                         <p class="text-sm text-gray-800 font-medium leading-snug">{{ $permit->nama_pekerjaan }}</p>
                         <p class="text-xs text-gray-400 mt-0.5 truncate">{{ $permit->kontraktor }} &middot; {{ $permit->lokasi ?? '—' }} &middot; {{ $mTgl }}</p>

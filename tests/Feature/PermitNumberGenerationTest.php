@@ -59,6 +59,8 @@ class PermitNumberGenerationTest extends TestCase
             'nama_pekerjaan' => 'Pekerjaan ' . $site,
             'kontraktor'     => 'PT Contoh Kontraktor',
             'lokasi'         => 'Area Produksi',
+            'tanggal_mulai'  => now()->toDateString(),
+            'tanggal_selesai' => now()->addDays(3)->toDateString(),
             'action'         => 'draft',
         ];
     }

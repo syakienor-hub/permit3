@@ -62,9 +62,12 @@
                 <x-permit-site-badge :site="$permit->site" />
             </div>
         </div>
-        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold {{ $badge }}">
-            {{ str_starts_with($permit->status, 'Review') ? 'Menunggu ' . $permit->status : $permit->status }}
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold {{ $badge }}">
+                {{ str_starts_with($permit->status, 'Review') ? 'Menunggu ' . $permit->status : $permit->status }}
+            </span>
+            <x-permit-overdue-badge :permit="$permit" />
+        </div>
     </div>
 
     @if($permit->status === 'Revision' && $permit->catatan_revisi)

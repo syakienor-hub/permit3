@@ -67,9 +67,12 @@
             </div>
             <p class="text-xs text-gray-500 mt-1">Divisi: <span class="font-semibold text-gray-700">{{ optional($permit->user)->name ?? $permit->divisi_pengaju ?? '—' }}</span></p>
         </div>
-        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold {{ $badge }}">
-            {{ str_starts_with($permit->status, 'Review') ? 'Menunggu ' . $permit->status : $permit->status }}
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold {{ $badge }}">
+                {{ str_starts_with($permit->status, 'Review') ? 'Menunggu ' . $permit->status : $permit->status }}
+            </span>
+            <x-permit-overdue-badge :permit="$permit" />
+        </div>
     </div>
 
     @if(!$canReview)

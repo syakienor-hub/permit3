@@ -62,6 +62,14 @@ class Permit extends Model
         'tipe'                  => 'string',
     ];
 
+    /** True jika permit masih Active padahal tanggal_selesai sudah lewat. */
+    public function getIsOverdueAttribute(): bool
+    {
+        return $this->status === 'Active'
+            && $this->tanggal_selesai !== null
+            && $this->tanggal_selesai->lt(today());
+    }
+
     /** Relasi ke User (pemilik / divisi) */
     public function user()
     {

@@ -19,9 +19,12 @@
             <p class="text-xs text-gray-400">Nomor Permit</p>
             <p class="text-lg font-bold text-inka-navy">{{ $permit->no_permit }}</p>
         </div>
-        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold {{ $status['class'] }}">
-            {{ $status['label'] }}
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold {{ $status['class'] }}">
+                {{ $status['label'] }}
+            </span>
+            <x-permit-overdue-badge :permit="$permit" />
+        </div>
     </div>
 
     @if($permit->status === 'Cancelled')

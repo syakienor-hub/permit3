@@ -235,13 +235,13 @@
                             value="{{ old('telepon', $permit->telepon) }}">
                     </div>
                     <div>
-                        <label class="form-label">Tanggal Mulai</label>
-                        <input type="date" name="tanggal_mulai" class="form-input"
+                        <label class="form-label">Tanggal Mulai <span class="text-red-500">*</span></label>
+                        <input type="date" name="tanggal_mulai" class="form-input" required
                             value="{{ old('tanggal_mulai', $permit->tanggal_mulai?->format('Y-m-d')) }}">
                     </div>
                     <div>
-                        <label class="form-label">Tanggal Selesai</label>
-                        <input type="date" name="tanggal_selesai" class="form-input"
+                        <label class="form-label">Tanggal Selesai <span class="text-red-500">*</span></label>
+                        <input type="date" name="tanggal_selesai" class="form-input" required
                             value="{{ old('tanggal_selesai', $permit->tanggal_selesai?->format('Y-m-d')) }}">
                     </div>
                 </div>

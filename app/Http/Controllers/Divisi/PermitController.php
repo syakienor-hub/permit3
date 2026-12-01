@@ -30,8 +30,8 @@ class PermitController extends Controller
             'nama_pekerjaan'   => 'required|string|max:255',
             'kontraktor'       => 'required|string|max:255',
             'lokasi'           => 'required|string|max:255',
-            'tanggal_mulai'    => 'nullable|date',
-            'tanggal_selesai'  => 'nullable|date|after_or_equal:tanggal_mulai',
+            'tanggal_mulai'    => 'required|date',
+            'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
             'tanda_tangan'     => $request->input('action') === 'submit' ? 'required|string' : 'nullable|string',
         ]);
 
@@ -171,8 +171,8 @@ class PermitController extends Controller
             'nama_pekerjaan'   => 'required|string|max:255',
             'kontraktor'       => 'required|string|max:255',
             'lokasi'           => 'required|string|max:255',
-            'tanggal_mulai'    => 'nullable|date',
-            'tanggal_selesai'  => 'nullable|date|after_or_equal:tanggal_mulai',
+            'tanggal_mulai'    => 'required|date',
+            'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
             'tanda_tangan'     => $request->input('action') === 'submit' ? 'required|string' : 'nullable|string',
         ]);
 
