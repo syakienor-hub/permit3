@@ -36,7 +36,7 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Permit <span class="text-red-500">*</span></label>
                 <input type="text" name="no_permit" required maxlength="50"
                     value="{{ old('no_permit', $permit->no_permit ?? '') }}"
-                    placeholder="Contoh: WP-2026-1A2B3C4D"
+                    placeholder="Contoh: WP/0001/INKA-MDN/2026"
                     class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm font-mono uppercase">
             </div>
 

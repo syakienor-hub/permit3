@@ -12,6 +12,12 @@ class Permit extends Model
     /** Daftar site yang didukung (multi-site: Madiun & Banyuwangi) */
     public const SITES = ['Madiun', 'Banyuwangi'];
 
+    /** Kode site untuk penomoran permit: WP/{urut}/{KODE}/{tahun} */
+    public const SITE_CODES = [
+        'Madiun'     => 'INKA-MDN',
+        'Banyuwangi' => 'INKA-BWI',
+    ];
+
     protected $fillable = [
         'no_permit',
         'user_id',

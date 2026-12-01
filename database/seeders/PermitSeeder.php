@@ -19,9 +19,11 @@ class PermitSeeder extends Seeder
             return;
         }
 
+        $year = now()->year;
+
         $permits = [
             [
-                'no_permit'        => 'WP-2026-001',
+                'no_permit'        => "WP/0001/INKA-MDN/{$year}",
                 'site'             => 'Madiun',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Perbaikan Atap Gudang B',
@@ -36,7 +38,7 @@ class PermitSeeder extends Seeder
                 'submitted_at'     => Carbon::now()->subDays(3),
             ],
             [
-                'no_permit'        => 'WP-2026-002',
+                'no_permit'        => "WP/0001/INKA-BWI/{$year}",
                 'site'             => 'Banyuwangi',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Instalasi Panel Listrik Unit 3',
@@ -51,7 +53,7 @@ class PermitSeeder extends Seeder
                 'submitted_at'     => Carbon::now()->subDays(1),
             ],
             [
-                'no_permit'        => 'WP-2026-003',
+                'no_permit'        => "WP/0002/INKA-MDN/{$year}",
                 'site'             => 'Madiun',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Pengelasan Pipa Boiler',
@@ -67,7 +69,7 @@ class PermitSeeder extends Seeder
                 'closed_at'        => Carbon::now()->subDays(5),
             ],
             [
-                'no_permit'        => 'WP-2026-004',
+                'no_permit'        => "WP/0002/INKA-BWI/{$year}",
                 'site'             => 'Banyuwangi',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Pembersihan Tangki Air',
@@ -82,7 +84,7 @@ class PermitSeeder extends Seeder
                 'submitted_at'     => null,
             ],
             [
-                'no_permit'        => 'WP-2026-005',
+                'no_permit'        => "WP/0003/INKA-MDN/{$year}",
                 'site'             => 'Madiun',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Pemasangan Scaffolding Area Korosi',
@@ -98,7 +100,7 @@ class PermitSeeder extends Seeder
                 'catatan_revisi'   => 'Dokumen JSA belum dilampirkan. Mohon dilengkapi sebelum diajukan kembali.',
             ],
             [
-                'no_permit'        => 'WP-2026-006',
+                'no_permit'        => "WP/0003/INKA-BWI/{$year}",
                 'site'             => 'Banyuwangi',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Pengecatan Gedung A',
@@ -113,7 +115,7 @@ class PermitSeeder extends Seeder
                 'submitted_at'     => Carbon::now()->subHours(5),
             ],
             [
-                'no_permit'        => 'WP-2026-007',
+                'no_permit'        => "WP/0004/INKA-MDN/{$year}",
                 'site'             => 'Madiun',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Service AC Sentral',
@@ -136,7 +138,7 @@ class PermitSeeder extends Seeder
                 ]
             ],
             [
-                'no_permit'        => 'WP-2026-008',
+                'no_permit'        => "WP/0004/INKA-BWI/{$year}",
                 'site'             => 'Banyuwangi',
                 'user_id'          => $divisi->id,
                 'nama_pekerjaan'   => 'Pemasangan Kabel Fiber Optik',

@@ -7,6 +7,7 @@ use App\Models\Classification;
 use App\Models\Permit;
 use App\Models\PermitDocument;
 use App\Services\PermitMailNotifier;
+use App\Services\PermitNumberGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
@@ -53,14 +54,15 @@ class PermitController extends Controller
         }
 
         $permit = DB::transaction(function () use ($request) {
-            $noPermit = 'WP-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
+            $site = $request->input('site', 'Madiun');
+            $noPermit = app(PermitNumberGenerator::class)->generate($site);
 
             $permit = Permit::create([
                 'no_permit'             => $noPermit,
                 'user_id'               => null,
                 'divisi_pengaju'        => $request->divisi_pengaju,
                 'tipe'                  => $request->input('tipe', 'Internal'),
-                'site'                  => $request->input('site', 'Madiun'),
+                'site'                  => $site,
                 'nama_pekerjaan'        => $request->nama_pekerjaan,
                 'kontraktor'            => $request->kontraktor,
                 'lokasi'                => $request->lokasi,
