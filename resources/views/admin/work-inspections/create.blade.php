@@ -250,28 +250,10 @@
                                    required>
                         </div>
 
-                        
 <div class="sm:col-span-2">
-    <label class="wi-label">
-        Petugas pemeriksa <span class="text-red-500">*</span>
-    </label>
-
-    <input type="text"
-   name="petugas_pemeriksa"
-   x-model="namaPetugas"
-   value="{{ old('petugas_pemeriksa') }}"
-   class="wi-input @error('petugas_pemeriksa') is-error @enderror"
-   placeholder="Masukkan nama petugas pemeriksa"
-   maxlength="255"
-   required>
-
-    @error('petugas_pemeriksa')
-        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-    @enderror
-
-    <p class="mt-1 text-[12px] text-[#7a849d]">
-        Nama petugas pemeriksa dapat diisi atau disesuaikan sebelum pemeriksaan disimpan.
-    </p>
+    <label class="wi-label">Petugas pemeriksa</label>
+    <p class="wi-readonly">{{ auth()->user()->name }}</p>
+    <p class="mt-1 text-[12px] text-[#7a849d]">Otomatis terisi Staff HSE site {{ $site }} yang sedang login.</p>
 </div>
 
 
@@ -474,7 +456,7 @@
 
                         </div>
 
-                        <p class="wi-readonly mb-3" x-text="namaPetugas || 'Nama petugas pemeriksa'"></p>
+                        <p class="wi-readonly mb-3">{{ auth()->user()->name }}</p>
 
                         <div id="signature-container-staff" class="wi-signature">
 
@@ -1013,7 +995,6 @@
     <script>
         function permitSync() {
     return {
-        namaPetugas: @js(old('petugas_pemeriksa', '')),
         noPermit: '{{ old('no_permit_terkait', '') }}',
                 namaPekerjaan: '{{ old('nama_pekerjaan', '') }}',
                 lokasi: '{{ old('lokasi', '') }}',
