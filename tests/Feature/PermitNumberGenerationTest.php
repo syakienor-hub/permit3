@@ -29,9 +29,9 @@ class PermitNumberGenerationTest extends TestCase
             ->assertRedirect('/divisi/dashboard');
 
         $this->assertSame([
-            "WP/0001/INKA-MDN/{$year}",
-            "WP/0001/INKA-BWI/{$year}",
-            "WP/0002/INKA-MDN/{$year}",
+            "WP/001/INKA-MDN/{$year}",
+            "WP/001/INKA-BWI/{$year}",
+            "WP/002/INKA-MDN/{$year}",
         ], Permit::orderBy('id')->pluck('no_permit')->all());
     }
 
@@ -47,7 +47,7 @@ class PermitNumberGenerationTest extends TestCase
 
         $permit = Permit::latest('id')->firstOrFail();
 
-        $this->assertSame("WP/0001/INKA-BWI/{$year}", $permit->no_permit);
+        $this->assertSame("WP/001/INKA-BWI/{$year}", $permit->no_permit);
         $this->assertSame('Banyuwangi', $permit->site);
     }
 

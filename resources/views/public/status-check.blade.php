@@ -51,7 +51,7 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Permit <span class="text-red-500">*</span></label>
                     <input type="text" name="no_permit" required maxlength="100"
                         value="{{ old('no_permit', $jenis === 'permit' && isset($permit) ? $permit->no_permit : '') }}"
-                        placeholder="Contoh: WP/0001/INKA-MDN/2026"
+                        placeholder="Contoh: WP/001/INKA-MDN/2026"
                         class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm font-mono uppercase">
                 </div>
                 <div>

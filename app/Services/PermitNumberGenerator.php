@@ -10,7 +10,7 @@ class PermitNumberGenerator
 {
     /**
      * Buat nomor permit berurutan per site per tahun.
-     * Format: WP/{urut 4 digit}/{INKA-MDN|INKA-BWI}/{tahun}
+     * Format: WP/{urut 3 digit}/{INKA-MDN|INKA-BWI}/{tahun}
      */
     public function generate(string $site): string
     {
@@ -33,7 +33,7 @@ class PermitNumberGenerator
             $sequence->last_number = $next;
             $sequence->save();
 
-            return sprintf('WP/%04d/%s/%d', $next, $siteCode, $year);
+            return sprintf('WP/%03d/%s/%d', $next, $siteCode, $year);
         });
     }
 }
