@@ -259,6 +259,9 @@ Route::middleware(['auth', 'prevent-back-history', 'role:staff,manager'])->group
     Route::get('/admin/permits/{id}/pdf', [\App\Http\Controllers\Admin\ApprovalController::class, 'viewPdf']);
     Route::get('/admin/permits/{id}/pdf/download', [\App\Http\Controllers\Admin\ApprovalController::class, 'downloadPdf']);
 
+    Route::get('/admin/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('admin.profile.edit');
+    Route::patch('/admin/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'updateUsername'])->name('admin.profile.username');
+    Route::put('/admin/profile/password', [\App\Http\Controllers\Admin\ProfileController::class, 'updatePassword'])->name('admin.profile.password');
 });
 
 Route::middleware('auth')->group(function () {
