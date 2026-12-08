@@ -186,11 +186,11 @@
                         <input type="text" name="kontraktor" class="form-input" placeholder="Nama perusahaan kontraktor" required>
                     </div>
                     <div>
-                        <label class="form-label">Manager / Penanggung Jawab</label>
+                        <label class="form-label">Manager / Penanggung Jawab <span class="text-red-500">*</span></label>
                         <input type="text" name="penanggung_jawab" class="form-input" placeholder="Nama PIC">
                     </div>
                     <div>
-                        <label class="form-label">No. Telpon</label>
+                        <label class="form-label">No. Telpon <span class="text-red-500">*</span></label>
                         <input type="text" name="telepon" class="form-input" placeholder="08xxxxxxxxxx">
                     </div>
                     <div>

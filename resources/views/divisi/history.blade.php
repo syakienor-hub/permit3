@@ -88,13 +88,14 @@
         @else
             {{-- Desktop/laptop: tabel tetap seperti semula --}}
             <div class="overflow-x-auto hidden md:block">
-                <table class="data-table min-w-[880px]">
+                <table class="data-table min-w-[1000px]">
                     <thead>
                         <tr>
                             <th>No. Permit</th>
                             <th>Site</th>
                             <th>Tipe</th>
                             <th>Klasifikasi Pekerjaan</th>
+                            <th>Nama Pekerjaan</th>
                             <th>Kontraktor</th>
                             <th>Lokasi</th>
                             <th>Status</th>
@@ -130,6 +131,7 @@
                             <td class="whitespace-nowrap"><x-permit-site-badge :site="$permit->site" /></td>
                             <td class="whitespace-nowrap"><x-permit-tipe-badge :tipe="$permit->tipe" /></td>
                             <td><x-permit-klasifikasi-badges :permit="$permit" /></td>
+                            <td class="text-gray-800 font-medium">{{ $permit->nama_pekerjaan ?? '—' }}</td>
                             <td class="text-gray-600">{{ $permit->kontraktor }}</td>
                             <td class="text-gray-600">{{ $permit->lokasi ?? '—' }}</td>
                             <td class="whitespace-nowrap">

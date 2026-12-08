@@ -174,22 +174,22 @@
                             value="{{ old('kontraktor', $permit->kontraktor) }}" required>
                     </div>
                     <div>
-                        <label class="form-label">Manager / Penanggung Jawab</label>
+                        <label class="form-label">Manager / Penanggung Jawab <span class="text-red-500">*</span></label>
                         <input type="text" name="penanggung_jawab" class="form-input"
                             value="{{ old('penanggung_jawab', $permit->penanggung_jawab) }}">
                     </div>
                     <div>
-                        <label class="form-label">No. Telpon</label>
+                        <label class="form-label">No. Telpon <span class="text-red-500">*</span></label>
                         <input type="text" name="telepon" class="form-input"
                             value="{{ old('telepon', $permit->telepon) }}">
                     </div>
                     <div>
-                        <label class="form-label">Tanggal Mulai</label>
+                        <label class="form-label">Tanggal Mulai <span class="text-red-500">*</span></label>
                         <input type="date" name="tanggal_mulai" class="form-input @error('tanggal_mulai') error @enderror"
                             value="{{ old('tanggal_mulai', $permit->tanggal_mulai?->format('Y-m-d')) }}">
                     </div>
                     <div>
-                        <label class="form-label">Tanggal Selesai</label>
+                        <label class="form-label">Tanggal Selesai <span class="text-red-500">*</span></label>
                         <input type="date" name="tanggal_selesai" class="form-input @error('tanggal_selesai') error @enderror"
                             value="{{ old('tanggal_selesai', $permit->tanggal_selesai?->format('Y-m-d')) }}">
                     </div>

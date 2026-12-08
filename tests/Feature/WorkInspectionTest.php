@@ -54,7 +54,7 @@ class WorkInspectionTest extends TestCase
         $this->assertSame(0, substr_count($html, ' checked'));
     }
 
-    public function test_inspector_name_is_locked_to_logged_in_staff(): void
+    public function test_inspector_name_can_be_entered_manually(): void
     {
         $staff = $this->makeUser('staff', 'Madiun');
         $otherStaff = $this->makeUser('staff', 'Banyuwangi');
@@ -62,8 +62,7 @@ class WorkInspectionTest extends TestCase
         $this->actingAs($staff)
             ->get('/admin/work-inspections/create')
             ->assertOk()
-            ->assertSee($staff->name)
-            ->assertDontSee('name="petugas_pemeriksa"', false);
+            ->assertSee('name="petugas_pemeriksa"', false);
 
         $this->actingAs($staff)
             ->post('/admin/work-inspections', $this->payload([
@@ -71,7 +70,7 @@ class WorkInspectionTest extends TestCase
             ]))
             ->assertRedirect();
 
-        $this->assertSame($staff->name, WorkInspection::firstOrFail()->petugas_pemeriksa);
+        $this->assertSame($otherStaff->name, WorkInspection::firstOrFail()->petugas_pemeriksa);
     }
 
     public function test_staff_submission_is_forwarded_to_manager_with_staff_signature_only(): void

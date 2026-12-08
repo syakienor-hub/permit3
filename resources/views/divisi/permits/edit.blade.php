@@ -225,12 +225,12 @@
                             value="{{ old('kontraktor', $permit->kontraktor) }}" required>
                     </div>
                     <div>
-                        <label class="form-label">Manager / Penanggung Jawab</label>
+                        <label class="form-label">Manager / Penanggung Jawab <span class="text-red-500">*</span></label>
                         <input type="text" name="penanggung_jawab" class="form-input" placeholder="Nama PIC"
                             value="{{ old('penanggung_jawab', $permit->penanggung_jawab) }}">
                     </div>
                     <div>
-                        <label class="form-label">No. Telpon</label>
+                        <label class="form-label">No. Telpon <span class="text-red-500">*</span></label>
                         <input type="text" name="telepon" class="form-input" placeholder="08xxxxxxxxxx"
                             value="{{ old('telepon', $permit->telepon) }}">
                     </div>

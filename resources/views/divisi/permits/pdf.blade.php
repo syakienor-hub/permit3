@@ -20,7 +20,7 @@
         .header-table td { padding: 4px; }
         .logo { width: 110px; }
         
-        .box { border: 1px solid #000; display: inline-block; width: 10px; height: 10px; text-align: center; line-height: 10px; font-weight: bold; font-family: "DejaVu Sans", sans-serif; font-size: 9px; vertical-align: middle; }
+        .box { border: 1px solid #000; display: inline-block; width: 13px; height: 13px; text-align: center; line-height: 11px; font-weight: bold; font-family: "DejaVu Sans", sans-serif; font-size: 12px; vertical-align: middle; }
         .sig-img { max-height: 28px; }
         .sig-cell { height: 32px; }
     </style>

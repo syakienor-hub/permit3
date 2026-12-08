@@ -225,11 +225,11 @@
                             <input type="text" name="kontraktor" class="form-input" value="{{ old('kontraktor') }}" placeholder="Nama perusahaan kontraktor" required>
                         </div>
                         <div>
-                            <label class="form-label">Penanggung Jawab Lapangan</label>
+                            <label class="form-label">Penanggung Jawab Lapangan <span class="text-red-500">*</span></label>
                             <input type="text" name="penanggung_jawab" class="form-input" value="{{ old('penanggung_jawab') }}" placeholder="Nama PIC">
                         </div>
                         <div>
-                            <label class="form-label">No. Telepon</label>
+                            <label class="form-label">No. Telepon <span class="text-red-500">*</span></label>
                             <input type="text" name="telepon" class="form-input" value="{{ old('telepon') }}" placeholder="08xxxxxxxxxx">
                         </div>
                         <div>

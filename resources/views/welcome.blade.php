@@ -618,13 +618,14 @@
             @else
                 {{-- Desktop/laptop: tabel tetap --}}
                 <div class="overflow-x-auto -mx-4 md:mx-0 px-4 md:px-0 hidden md:block">
-                    <table class="data-table min-w-[1000px]">
+                    <table class="data-table min-w-[1120px]">
                         <thead>
                             <tr>
                                 <th>No. Permit</th>
                                 <th>Site</th>
                                 <th>Tipe</th>
                                 <th>Klasifikasi Pekerjaan</th>
+                                <th>Nama Pekerjaan</th>
                                 <th>Divisi</th>
                                 <th>Kontraktor</th>
                                 <th>Lokasi</th>
@@ -706,6 +707,9 @@
                                 </td>
                                 <td>
                                     <x-permit-klasifikasi-badges :permit="$permit" />
+                                </td>
+                                <td class="text-gray-800 font-medium">
+                                    {{ $permit->nama_pekerjaan ?? '—' }}
                                 </td>
                                 <td class="font-medium text-gray-800 whitespace-nowrap">
                                     {{ optional($permit->user)->name ?? $permit->divisi_pengaju ?? '—' }}
