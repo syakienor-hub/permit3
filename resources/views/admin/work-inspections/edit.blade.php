@@ -163,24 +163,6 @@
                     </div>
 
                     
-<div class="sm:col-span-2">
-    <label class="wi-label">
-        Petugas pemeriksa <span class="text-red-500">*</span>
-    </label>
-
-    <input type="text"
-           id="petugas-pemeriksa"
-           name="petugas_pemeriksa"
-           value="{{ old('petugas_pemeriksa', $inspection->petugas_pemeriksa) }}"
-           class="wi-input @error('petugas_pemeriksa') is-error @enderror"
-           placeholder="Masukkan nama petugas pemeriksa"
-           maxlength="255"
-           required>
-
-    @error('petugas_pemeriksa')
-        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-    @enderror
-</div>
 
                 </div>
             </div>
@@ -276,7 +258,7 @@
                 <div class="max-w-xl">
                     <div class="mb-2 flex items-center justify-between gap-3">
                         <label class="wi-label !mb-0">
-                            Staff HSE PT INKA <span class="text-red-500">*</span>
+                            Nama penanda tangan <span class="text-red-500">*</span>
                         </label>
                         <button type="button"
                                 onclick="clearSignature('staff')"
@@ -285,8 +267,21 @@
                         </button>
                     </div>
 
-                    <p id="nama-staff-hse" class="wi-readonly mb-3">
-                        {{ old('petugas_pemeriksa', $inspection->petugas_pemeriksa) ?: 'Nama Staff HSE akan muncul di sini' }}
+                    <input type="text"
+                           id="petugas-pemeriksa"
+                           name="petugas_pemeriksa"
+                           value="{{ old('petugas_pemeriksa', $inspection->petugas_pemeriksa) }}"
+                           class="wi-input mb-1 @error('petugas_pemeriksa') is-error @enderror"
+                           placeholder="Masukkan nama penanda tangan"
+                           maxlength="255"
+                           required>
+
+                    @error('petugas_pemeriksa')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+
+                    <p class="mt-1 mb-3 text-[12px] text-[#7a849d]">
+                        Nama dan tanda tangan Staff HSE PT INKA untuk site {{ $site }}.
                     </p>
 
                     <div id="signature-container-staff" class="wi-signature">
@@ -675,20 +670,6 @@
             }
         };
     });
-
-    // Sinkronisasi nama Petugas Pemeriksa dengan nama Staff HSE
-    const inputPetugas = document.getElementById('petugas-pemeriksa');
-    const namaStaff = document.getElementById('nama-staff-hse');
-
-    if (inputPetugas && namaStaff) {
-        function updateNamaStaff() {
-            const nama = inputPetugas.value.trim();
-            namaStaff.textContent = nama || 'Nama Staff HSE akan muncul di sini';
-        }
-
-        inputPetugas.addEventListener('input', updateNamaStaff);
-        updateNamaStaff();
-    }
 
     window.clearSignature = function (key) {
         if (signatures[key]) {
