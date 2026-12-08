@@ -20,7 +20,7 @@
         .header-table td { padding: 4px; }
         .logo { width: 110px; }
         
-        .box { border: 1px solid #000; display: inline-block; width: 10px; height: 10px; text-align: center; line-height: 10px; font-weight: bold; font-family: monospace; font-size: 9px; vertical-align: middle; }
+        .box { border: 1px solid #000; display: inline-block; width: 10px; height: 10px; text-align: center; line-height: 10px; font-weight: bold; font-family: "DejaVu Sans", sans-serif; font-size: 9px; vertical-align: middle; }
         .sig-img { max-height: 28px; }
         .sig-cell { height: 32px; }
     </style>
@@ -69,7 +69,7 @@
             @endphp
             @foreach($klasMap as $key => $label)
                 <td width="25%">
-                    <span class="box">{!! in_array($key, $klas) ? 'X' : '&nbsp;' !!}</span> {!! $label !!}
+                    <span class="box">{!! in_array($key, $klas) ? '&#10003;' : '&nbsp;' !!}</span> {!! $label !!}
                 </td>
             @endforeach
         </tr>
@@ -85,7 +85,7 @@
             @foreach($klasMap2 as $key => $label)
                 <td width="25%">
                     @if($label)
-                        <span class="box">{!! in_array($key, $klas) ? 'X' : '&nbsp;' !!}</span> {!! $label !!}
+                        <span class="box">{!! in_array($key, $klas) ? '&#10003;' : '&nbsp;' !!}</span> {!! $label !!}
                     @endif
                 </td>
             @endforeach
@@ -183,18 +183,18 @@
         @for($i=0; $i<$maxC; $i++)
             <tr>
                 <td class="no-border" width="25%" style="padding: 1px;">
-                    @if(isset($k1[$i])) <span class="box">{!! in_array($k1[$i], $bp) ? 'X' : '&nbsp;' !!}</span> {!! $v1[$i] !!} @endif
+                    @if(isset($k1[$i])) <span class="box">{!! in_array($k1[$i], $bp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v1[$i] !!} @endif
                 </td>
                 <td class="no-border" width="25%" style="padding: 1px;">
-                    @if(isset($k2[$i])) <span class="box">{!! in_array($k2[$i], $bp) ? 'X' : '&nbsp;' !!}</span> {!! $v2[$i] !!} @endif
-                    @if($i == $maxC - 1) <span class="box">{!! $permit->bahaya_lainnya ? 'X' : '&nbsp;' !!}</span> {{ $permit->bahaya_lainnya ? substr($permit->bahaya_lainnya,0,20) : '................................' }} @endif
+                    @if(isset($k2[$i])) <span class="box">{!! in_array($k2[$i], $bp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v2[$i] !!} @endif
+                    @if($i == $maxC - 1) <span class="box">{!! $permit->bahaya_lainnya ? '&#10003;' : '&nbsp;' !!}</span> {{ $permit->bahaya_lainnya ? substr($permit->bahaya_lainnya,0,20) : '................................' }} @endif
                 </td>
                 <td class="no-border" width="25%" style="padding: 1px;">
-                    @if(isset($k3[$i])) <span class="box">{!! in_array($k3[$i], $bp) ? 'X' : '&nbsp;' !!}</span> {!! $v3[$i] !!} @endif
+                    @if(isset($k3[$i])) <span class="box">{!! in_array($k3[$i], $bp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v3[$i] !!} @endif
                     @if($i == $maxC - 1) <span class="box">&nbsp;</span> ................................ @endif
                 </td>
                 <td class="no-border" width="25%" style="padding: 1px;">
-                    @if(isset($k4[$i])) <span class="box">{!! in_array($k4[$i], $bp) ? 'X' : '&nbsp;' !!}</span> {!! $v4[$i] !!} @endif
+                    @if(isset($k4[$i])) <span class="box">{!! in_array($k4[$i], $bp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v4[$i] !!} @endif
                     @if($i == $maxC - 1) <span class="box">&nbsp;</span> ................................ @endif
                 </td>
             </tr>
@@ -220,18 +220,18 @@
         @for($i=0; $i<$maxD; $i++)
             <tr>
                 <td class="no-border" width="33%" style="padding: 1px;">
-                    @if(isset($k1[$i])) <span class="box">{!! in_array($k1[$i], $tp) ? 'X' : '&nbsp;' !!}</span> {!! $v1[$i] !!} @endif
+                    @if(isset($k1[$i])) <span class="box">{!! in_array($k1[$i], $tp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v1[$i] !!} @endif
                 </td>
                 <td class="no-border" width="33%" style="padding: 1px;">
                     @if(isset($k2[$i])) 
-                        <span class="box">{!! in_array($k2[$i], $tp) ? 'X' : '&nbsp;' !!}</span> {!! $v2[$i] !!} 
+                        <span class="box">{!! in_array($k2[$i], $tp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v2[$i] !!} 
                     @elseif($i == count($tList2))
-                        <span class="box">{!! $permit->pencegahan_lainnya ? 'X' : '&nbsp;' !!}</span> {{ $permit->pencegahan_lainnya ? substr($permit->pencegahan_lainnya,0,25) : '.........................................' }}
+                        <span class="box">{!! $permit->pencegahan_lainnya ? '&#10003;' : '&nbsp;' !!}</span> {{ $permit->pencegahan_lainnya ? substr($permit->pencegahan_lainnya,0,25) : '.........................................' }}
                     @endif
                 </td>
                 <td class="no-border" width="34%" style="padding: 1px;">
                     @if(isset($k3[$i])) 
-                        <span class="box">{!! in_array($k3[$i], $tp) ? 'X' : '&nbsp;' !!}</span> {!! $v3[$i] !!} 
+                        <span class="box">{!! in_array($k3[$i], $tp) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v3[$i] !!} 
                     @elseif($i == count($tList3))
                         <span class="box">&nbsp;</span> .........................................
                     @endif
@@ -259,18 +259,18 @@
         @for($i=0; $i<$maxE; $i++)
             <tr>
                 <td class="no-border" width="33%" style="padding: 1px;">
-                    @if(isset($k1[$i])) <span class="box">{!! in_array($k1[$i], $apd) ? 'X' : '&nbsp;' !!}</span> {!! $v1[$i] !!} @endif
+                    @if(isset($k1[$i])) <span class="box">{!! in_array($k1[$i], $apd) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v1[$i] !!} @endif
                 </td>
                 <td class="no-border" width="33%" style="padding: 1px;">
                     @if(isset($k2[$i])) 
-                        <span class="box">{!! in_array($k2[$i], $apd) ? 'X' : '&nbsp;' !!}</span> {!! $v2[$i] !!} 
+                        <span class="box">{!! in_array($k2[$i], $apd) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v2[$i] !!} 
                     @endif
                 </td>
                 <td class="no-border" width="34%" style="padding: 1px;">
                     @if(isset($k3[$i])) 
-                        <span class="box">{!! in_array($k3[$i], $apd) ? 'X' : '&nbsp;' !!}</span> {!! $v3[$i] !!} 
+                        <span class="box">{!! in_array($k3[$i], $apd) ? '&#10003;' : '&nbsp;' !!}</span> {!! $v3[$i] !!} 
                     @elseif($i == count($aList3))
-                        <span class="box">{!! $permit->apd_lainnya ? 'X' : '&nbsp;' !!}</span> {{ $permit->apd_lainnya ? substr($permit->apd_lainnya,0,25) : '.........................................' }}
+                        <span class="box">{!! $permit->apd_lainnya ? '&#10003;' : '&nbsp;' !!}</span> {{ $permit->apd_lainnya ? substr($permit->apd_lainnya,0,25) : '.........................................' }}
                     @endif
                 </td>
             </tr>
