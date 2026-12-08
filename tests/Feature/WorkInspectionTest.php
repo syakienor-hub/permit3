@@ -378,11 +378,14 @@ class WorkInspectionTest extends TestCase
 
         $this->actingAs($staff)
             ->put('/admin/approvals/' . $permit->id, [
+                'nama_penanda_tangan' => 'Budi Santoso',
                 'tanda_tangan' => 'data:image/png;base64,staff',
             ])
             ->assertRedirect('/admin/approvals');
 
-        $this->assertSame('Review Manager', $permit->fresh()->status);
+        $permit->refresh();
+        $this->assertSame('Review Manager', $permit->status);
+        $this->assertSame('Budi Santoso', $permit->approval_signatures[0]['name']);
     }
 
     public function test_staff_can_view_and_download_pdf(): void

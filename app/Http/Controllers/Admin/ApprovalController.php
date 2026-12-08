@@ -358,15 +358,16 @@ class ApprovalController extends Controller
         }
 
         // Tanpa akun pengaju, tidak ada alur revisi — hanya setujui.
-        $request->validate([
+        $validated = $request->validate([
+            'nama_penanda_tangan' => 'required|string|max:255',
             'tanda_tangan' => 'required|string',
         ]);
 
         $signatures = $permit->approval_signatures ?? [];
         $signatures[] = [
             'role' => $config['roleName'],
-            'name' => Auth::user()->name,
-            'signature' => $request->tanda_tangan,
+            'name' => trim($validated['nama_penanda_tangan']),
+            'signature' => $validated['tanda_tangan'],
             'date' => now()->toDateTimeString(),
         ];
 

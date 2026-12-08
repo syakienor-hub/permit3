@@ -357,6 +357,21 @@
             @method('PUT')
 
             <div class="mb-6 p-4 border border-gray-200 rounded-xl bg-gray-50">
+                <div class="mb-4">
+                    <label for="nama-penanda-tangan" class="block text-sm font-semibold text-gray-700 mb-1">
+                        Nama Penanda Tangan <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="nama-penanda-tangan" name="nama_penanda_tangan"
+                        value="{{ old('nama_penanda_tangan', auth()->user()->name ?? '') }}"
+                        placeholder="Masukkan nama penanda tangan"
+                        maxlength="255" required
+                        class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500 @error('nama_penanda_tangan') border-red-500 @enderror">
+                    <p id="nama-penanda-tangan-error" class="text-xs text-red-500 mt-1 hidden">Nama penanda tangan wajib diisi.</p>
+                    @error('nama_penanda_tangan')
+                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 <div class="flex items-center justify-between mb-2">
                     <div>
                         <p class="text-sm font-semibold text-gray-700">Tanda Tangan Persetujuan <span class="text-red-500">*</span></p>
@@ -404,6 +419,8 @@
             const container = document.getElementById('signature-container');
             const form = document.getElementById('approval-form');
             const ctx = canvas.getContext('2d');
+            const nameInput = document.getElementById('nama-penanda-tangan');
+            const nameError = document.getElementById('nama-penanda-tangan-error');
 
             function resizeCanvas() {
                 const rect = container.getBoundingClientRect();
@@ -473,6 +490,15 @@
             canvas.addEventListener('touchmove',  draw,      { passive: false });
             canvas.addEventListener('touchend',   stopDraw);
 
+            if (nameInput) {
+                nameInput.addEventListener('input', function () {
+                    if (nameInput.value.trim() !== '') {
+                        nameInput.classList.remove('border-red-500');
+                        if (nameError) nameError.classList.add('hidden');
+                    }
+                });
+            }
+
             window.clearSignature = function () {
                 const dpr = window.devicePixelRatio || 1;
                 ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
@@ -487,6 +513,12 @@
 
             document.getElementById('btn-approve').addEventListener('click', function(e) {
                 if (form.dataset.submitting === 'true') return;
+                if (nameInput && nameInput.value.trim() === '') {
+                    nameInput.classList.add('border-red-500');
+                    if (nameError) nameError.classList.remove('hidden');
+                    nameInput.focus();
+                    return;
+                }
                 if (!hasDrawn) {
                     document.getElementById('signature-error').classList.remove('hidden');
                     return;

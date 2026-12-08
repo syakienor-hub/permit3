@@ -326,7 +326,7 @@
                     <tr>
                         <td style="border: none; border-bottom: 1px solid #000; border-right: 1px solid #000; padding: 0;">
                             <div style="border-bottom: 1px solid #000; font-size: 7px; padding: 1px 2px;">Manager HSE</div>
-                            <div class="text-center" style="padding: 5px 2px 2px;">Dimas Ali Akbar</div>
+                            <div class="text-center" style="padding: 5px 2px 2px;">{{ $sm }}</div>
                         </td>
                         <td class="text-center sig-cell" style="border: none; border-bottom: 1px solid #000; height: 32px; vertical-align: middle;">
                             @if($sm_sig)<img src="{{ $sm_sig }}" class="sig-img" style="max-height: 28px;">@endif
