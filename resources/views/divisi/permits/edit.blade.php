@@ -403,6 +403,10 @@
                     </div>
                 </div>
             </div>
+
+            <p id="bahaya-pencegahan-warning" class="text-sm text-red-500 font-medium hidden">
+                Pilih minimal satu Bahaya Pekerjaan dan satu Tindakan Pencegahan (atau isi kolom "Lainnya") sebelum melanjutkan.
+            </p>
         </div>
 
         {{-- ========================================================
@@ -447,6 +451,10 @@
                     </div>
                 </div>
             </div>
+
+            <p id="apd-warning" class="text-sm text-red-500 font-medium hidden">
+                Pilih minimal satu APD (atau isi kolom "Lainnya") sebelum melanjutkan.
+            </p>
         </div>
 
         {{-- ========================================================
@@ -590,6 +598,29 @@
         }
         selectSite(selectedSite);
 
+        function isChoiceSectionFilled(checkboxName, lainnyaName) {
+            const checked = document.querySelectorAll('input[name="' + checkboxName + '"]:checked').length > 0;
+            const lainnya = document.querySelector('input[name="' + lainnyaName + '"]');
+            return checked || (lainnya !== null && lainnya.value.trim() !== '');
+        }
+
+        function refreshSectionWarnings() {
+            const bp = document.getElementById('bahaya-pencegahan-warning');
+            if (bp && isChoiceSectionFilled('bahaya_pekerjaan[]', 'bahaya_lainnya')
+                && isChoiceSectionFilled('tindakan_pencegahan[]', 'pencegahan_lainnya')) {
+                bp.classList.add('hidden');
+            }
+            const apd = document.getElementById('apd-warning');
+            if (apd && isChoiceSectionFilled('apd[]', 'apd_lainnya')) {
+                apd.classList.add('hidden');
+            }
+        }
+
+        document.querySelectorAll('input[name="bahaya_pekerjaan[]"], input[name="tindakan_pencegahan[]"], input[name="bahaya_lainnya"], input[name="pencegahan_lainnya"], input[name="apd[]"], input[name="apd_lainnya"]').forEach(el => {
+            el.addEventListener('change', refreshSectionWarnings);
+            el.addEventListener('input', refreshSectionWarnings);
+        });
+
         function changeStep(direction) {
             let nextStep = currentStep + direction;
             if (nextStep < 0 || nextStep >= totalSteps) return;
@@ -623,6 +654,26 @@
                     errorAlert.classList.remove('hidden');
                     errorAlert.style.opacity = '1';
                     window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                // Wajib isi Bahaya & Pencegahan sebelum lanjut dari step 2
+                if (currentStep === 2) {
+                    const bahayaFilled = isChoiceSectionFilled('bahaya_pekerjaan[]', 'bahaya_lainnya');
+                    const pencegahanFilled = isChoiceSectionFilled('tindakan_pencegahan[]', 'pencegahan_lainnya');
+                    if (!bahayaFilled || !pencegahanFilled) {
+                        const warning = document.getElementById('bahaya-pencegahan-warning');
+                        warning.classList.remove('hidden');
+                        warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        return;
+                    }
+                }
+
+                // Wajib isi APD sebelum lanjut dari step 3
+                if (currentStep === 3 && !isChoiceSectionFilled('apd[]', 'apd_lainnya')) {
+                    const warning = document.getElementById('apd-warning');
+                    warning.classList.remove('hidden');
+                    warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     return;
                 }
 
