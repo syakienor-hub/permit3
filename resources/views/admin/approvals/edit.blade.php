@@ -446,8 +446,8 @@
                         '<input type="text" name="dokumen[' + idx + '][nama]" class="form-input" placeholder="Contoh: HIRADC" required>' +
                     '</div>' +
                     '<div>' +
-                        '<label class="form-label">Deskripsi</label>' +
-                        '<textarea name="dokumen[' + idx + '][deskripsi]" class="form-input" rows="2" placeholder="Deskripsi singkat dokumen..."></textarea>' +
+                        '<label class="form-label">Deskripsi <span class="text-red-500">*</span></label>' +
+                        '<textarea name="dokumen[' + idx + '][deskripsi]" class="form-input" rows="2" placeholder="Deskripsi singkat dokumen..." required></textarea>' +
                     '</div>' +
                     '<div>' +
                         '<label class="form-label">File <span class="text-red-500">*</span></label>' +

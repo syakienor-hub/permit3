@@ -41,14 +41,14 @@ class PermitController extends Controller
             $request->validate([
                 'dokumen'             => 'required|array|min:1',
                 'dokumen.*.nama'      => 'required|string|max:255',
-                'dokumen.*.deskripsi' => 'nullable|string|max:500',
+                'dokumen.*.deskripsi' => 'required|string|max:500',
                 'dokumen.*.file'      => 'required|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,gif',
             ]);
         } elseif ($request->has('dokumen')) {
             $request->validate([
                 'dokumen'             => 'array',
                 'dokumen.*.nama'      => 'required|string|max:255',
-                'dokumen.*.deskripsi' => 'nullable|string|max:500',
+                'dokumen.*.deskripsi' => 'required|string|max:500',
                 'dokumen.*.file'      => 'required|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,gif',
             ]);
         }
