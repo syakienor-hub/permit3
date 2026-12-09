@@ -471,8 +471,8 @@
                     <div class="pt-2">
                         <div class="flex items-center justify-between mb-2">
                             <div>
-                                <p class="text-base font-semibold text-gray-700">Tanda Tangan Pemohon <span class="text-red-500">*</span></p>
-                                <p class="text-sm text-gray-400">Tanda tangan pihak kontraktor. Wajib diisi.</p>
+                                <p class="text-base font-semibold text-gray-700">Tanda Tangan Pemohon</p>
+                                <p class="text-sm text-gray-400">Tanda tangan pihak kontraktor (opsional).</p>
                             </div>
                             <button type="button" onclick="clearSignature()"
                                 class="text-sm font-semibold text-gray-400 hover:text-red-500 border border-gray-200 hover:border-red-300 px-3 py-1.5 rounded-lg transition-colors">
@@ -494,7 +494,7 @@
 
                         <input type="hidden" name="tanda_tangan" id="tanda-tangan-input"
                             value="{{ old('tanda_tangan', '') }}">
-                        <p id="signature-error" class="text-sm text-red-500 mt-1.5 hidden">Tanda tangan wajib diisi sebelum melanjutkan.</p>
+                        <p id="signature-error" class="text-sm text-red-500 mt-1.5 hidden">Tanda tangan bersifat opsional.</p>
                     </div>
                 </div>
             </div>
@@ -683,15 +683,6 @@
                     const newDocs = document.querySelectorAll('.doc-entry').length;
                     if (existingDocs === 0 && newDocs === 0) {
                         document.getElementById('doc-required-warning').classList.remove('hidden');
-                        return;
-                    }
-                }
-
-                // Validate signature when leaving step 5
-                if (currentStep === 5) {
-                    if (!window._signatureHasDrawn || !window._signatureHasDrawn()) {
-                        document.getElementById('signature-error').classList.remove('hidden');
-                        document.getElementById('signature-canvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
                         return;
                     }
                 }

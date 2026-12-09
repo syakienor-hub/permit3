@@ -411,12 +411,12 @@
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                     <div class="px-4 md:px-6 py-4 border-b border-gray-100">
                         <h3 class="text-base font-semibold text-gray-800 mt-0.5">Validasi Kerja</h3>
-                        <p class="text-sm text-gray-400 mt-0.5">Tanda tangan pemohon, wajib diisi</p>
+                        <p class="text-sm text-gray-400 mt-0.5">Tanda tangan pemohon (opsional)</p>
                     </div>
                     <div class="px-4 md:px-6 py-5 space-y-4">
                         <div class="flex items-center justify-between mb-2">
                             <div>
-                                <p class="text-base font-semibold text-gray-700">Tanda Tangan Pemohon <span class="text-red-500">*</span></p>
+                                <p class="text-base font-semibold text-gray-700">Tanda Tangan Pemohon</p>
                                 <p class="text-sm text-gray-400">Gambar dengan mouse atau jari.</p>
                             </div>
                             <button type="button" onclick="clearSignature()"
@@ -433,7 +433,7 @@
                             </span>
                         </div>
                         <input type="hidden" name="tanda_tangan" id="tanda-tangan-input">
-                        <p id="signature-error" class="text-sm text-red-500 mt-1.5 hidden">Tanda tangan wajib diisi sebelum melanjutkan.</p>
+                        <p id="signature-error" class="text-sm text-red-500 mt-1.5 hidden">Tanda tangan bersifat opsional.</p>
                     </div>
                 </div>
             </div>
@@ -570,12 +570,6 @@
                 if (currentStep === 4 && selectedTipe === 'Eksternal') {
                     if (document.querySelectorAll('.doc-entry').length === 0) {
                         document.getElementById('doc-required-warning').classList.remove('hidden');
-                        return;
-                    }
-                }
-                if (currentStep === 5) {
-                    if (!window._signatureHasDrawn || !window._signatureHasDrawn()) {
-                        document.getElementById('signature-error').classList.remove('hidden');
                         return;
                     }
                 }

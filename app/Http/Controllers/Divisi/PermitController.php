@@ -32,7 +32,7 @@ class PermitController extends Controller
             'lokasi'           => 'required|string|max:255',
             'tanggal_mulai'    => 'required|date',
             'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
-            'tanda_tangan'     => $request->input('action') === 'submit' ? 'required|string' : 'nullable|string',
+            'tanda_tangan'     => 'nullable|string',
         ]);
 
         // Validasi dokumen: wajib untuk Eksternal, opsional untuk Internal
@@ -173,7 +173,7 @@ class PermitController extends Controller
             'lokasi'           => 'required|string|max:255',
             'tanggal_mulai'    => 'required|date',
             'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
-            'tanda_tangan'     => $request->input('action') === 'submit' ? 'required|string' : 'nullable|string',
+            'tanda_tangan'     => 'nullable|string',
         ]);
 
         // Validasi dokumen baru: wajib untuk Eksternal, opsional untuk Internal

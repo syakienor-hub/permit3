@@ -34,7 +34,7 @@ class PermitController extends Controller
             'telepon'          => 'nullable|string|max:50',
             'tanggal_mulai'    => 'required|date',
             'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
-            'tanda_tangan'     => 'required|string',
+            'tanda_tangan'     => 'nullable|string',
         ]);
 
         if ($request->input('tipe') === 'Eksternal') {
