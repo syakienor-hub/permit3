@@ -48,7 +48,7 @@ class PermitSeeder extends Seeder
                 'telepon'          => '082345678901',
                 'tanggal_mulai'    => Carbon::now()->addDays(2),
                 'tanggal_selesai'  => Carbon::now()->addDays(4),
-                'status'           => 'Submitted',
+                'status'           => 'Review Staff',
                 'klasifikasi_pekerjaan' => ['tegangan_tinggi'],
                 'submitted_at'     => Carbon::now()->subDays(1),
             ],
