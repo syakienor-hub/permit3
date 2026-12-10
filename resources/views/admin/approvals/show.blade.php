@@ -171,7 +171,7 @@
                         'Lokasi'            => $permit->lokasi,
                         'Kontraktor'        => $permit->kontraktor,
                         'Penanggung Jawab'  => $permit->penanggung_jawab,
-                        'No. Telepon'       => $permit->telepon,
+                        'No. Telepon PIC'   => $permit->telepon,
                         'Tanggal Mulai'     => $permit->tanggal_mulai?->format('d/m/Y'),
                         'Tanggal Selesai'   => $permit->tanggal_selesai?->format('d/m/Y'),
                     ];

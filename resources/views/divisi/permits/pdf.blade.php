@@ -104,7 +104,7 @@
                             <tr><td style="border: none;">Site</td><td style="border: none;">: {{ $permit->site ?? 'Madiun' }}</td></tr>
                             <tr><td style="border: none;">Lokasi</td><td style="border: none;">: {{ $permit->lokasi }}</td></tr>
                             <tr><td style="border: none;">Manager / Penanggung Jawab</td><td style="border: none;">: {{ $permit->penanggung_jawab }}</td></tr>
-                            <tr><td style="border: none;">No. Telpon</td><td style="border: none;">: {{ $permit->telepon }}</td></tr>
+                            <tr><td style="border: none;">No. Telepon PIC</td><td style="border: none;">: {{ $permit->telepon }}</td></tr>
                             <tr><td style="border: none;">Perusahaan</td><td style="border: none;">: {{ $permit->kontraktor }}</td></tr>
                         </table>
                     </table>

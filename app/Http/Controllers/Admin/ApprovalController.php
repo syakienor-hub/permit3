@@ -19,7 +19,7 @@ class ApprovalController extends Controller
         'kontraktor'           => 'Perusahaan',
         'lokasi'               => 'Lokasi',
         'penanggung_jawab'     => 'Penanggung Jawab',
-        'telepon'              => 'No. Telepon',
+        'telepon'              => 'No. Telepon PIC',
         'tanggal_mulai'        => 'Tanggal Mulai',
         'tanggal_selesai'      => 'Tanggal Selesai',
         'klasifikasi_pekerjaan' => 'Klasifikasi Pekerjaan',

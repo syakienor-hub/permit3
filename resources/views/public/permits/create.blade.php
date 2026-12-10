@@ -229,7 +229,7 @@
                             <input type="text" name="penanggung_jawab" class="form-input" value="{{ old('penanggung_jawab') }}" placeholder="Nama PIC">
                         </div>
                         <div>
-                            <label class="form-label">No. Telepon <span class="text-red-500">*</span></label>
+                            <label class="form-label">No. Telepon PIC <span class="text-red-500">*</span></label>
                             <input type="text" name="telepon" class="form-input" value="{{ old('telepon') }}" placeholder="08xxxxxxxxxx">
                         </div>
                         <div>
@@ -619,7 +619,7 @@
                 + '<div><p class="text-sm text-gray-400">Lokasi</p><p class="font-medium text-gray-800">' + lokasi + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Kontraktor</p><p class="font-medium text-gray-800">' + kontra + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Penanggung Jawab</p><p class="font-medium text-gray-800">' + pic + '</p></div>'
-                + '<div><p class="text-sm text-gray-400">Telepon</p><p class="font-medium text-gray-800">' + telp + '</p></div>'
+                + '<div><p class="text-sm text-gray-400">No. Telepon PIC</p><p class="font-medium text-gray-800">' + telp + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Tanggal</p><p class="font-medium text-gray-800">' + tgl1 + ' s/d ' + tgl2 + '</p></div>'
                 + '</div>';
             document.getElementById('review-content').innerHTML = html;

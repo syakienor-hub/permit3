@@ -179,7 +179,7 @@
                             value="{{ old('penanggung_jawab', $permit->penanggung_jawab) }}">
                     </div>
                     <div>
-                        <label class="form-label">No. Telpon <span class="text-red-500">*</span></label>
+                        <label class="form-label">No. Telepon PIC <span class="text-red-500">*</span></label>
                         <input type="text" name="telepon" class="form-input"
                             value="{{ old('telepon', $permit->telepon) }}">
                     </div>
