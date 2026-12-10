@@ -193,19 +193,6 @@
                 </div>
             </section>
 
-            <section class="bg-blue-50 border border-blue-100 rounded-2xl px-4 md:px-6 py-5">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                        <p class="text-base font-semibold text-gray-800">Belum memiliki dokumen HSE Plan?</p>
-                        <p class="text-sm text-gray-500 mt-1">Klik tombol di samping untuk mengisi form HSE Plan. Data kontraktor yang sudah Anda isi akan otomatis terisi di form tersebut.</p>
-                    </div>
-                    <button type="submit" name="action" value="isi_form"
-                        class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border border-inka-navy bg-white px-4 py-2.5 text-sm font-semibold text-inka-navy hover:bg-inka-navy hover:text-white transition-colors whitespace-nowrap">
-                        Isi Form HSE Plan
-                    </button>
-                </div>
-            </section>
-
             <div class="flex flex-col sm:flex-row gap-3 sm:justify-end pb-8">
                 <a href="/" class="px-5 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-600 text-center hover:bg-gray-50 transition-colors">Batal</a>
                 <button type="submit" name="action" value="simpan"
