@@ -59,6 +59,15 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // Hanya role tertentu yang boleh login (divisi tidak punya akses login).
+        if (! in_array(Auth::user()->role, ['superadmin', 'staff', 'manager'], true)) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+            throw ValidationException::withMessages([
+                'username' => 'Akun ini tidak memiliki akses untuk login.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

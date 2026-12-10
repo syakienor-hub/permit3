@@ -141,7 +141,6 @@ Route::get('/dashboard', function () {
     }
     $map = [
         'superadmin'     => '/superadmin/dashboard',
-        'divisi'         => '/divisi/dashboard',
         'staff'          => '/admin/dashboard',
         'manager'        => '/admin/dashboard',
     ];
@@ -162,23 +161,6 @@ Route::middleware(['auth', 'prevent-back-history', 'role:superadmin'])->group(fu
     Route::patch('/superadmin/users/{id}/reset-password', [\App\Http\Controllers\SuperAdmin\UserController::class, 'resetPassword']);
     Route::get('/superadmin/permits/{id}/pdf', [\App\Http\Controllers\SuperAdmin\PermitController::class, 'viewPdf']);
     Route::get('/superadmin/permits/{id}/pdf/download', [\App\Http\Controllers\SuperAdmin\PermitController::class, 'downloadPdf']);
-});
-
-// ===== DIVISI (role:divisi) =====
-Route::middleware(['auth', 'prevent-back-history', 'role:divisi'])->group(function () {
-    Route::get('/divisi/dashboard', [\App\Http\Controllers\Divisi\DashboardController::class, 'index']);
-    Route::get('/divisi/cancellations', [\App\Http\Controllers\Divisi\CancellationController::class, 'index']);
-    Route::get('/divisi/cancellations/{id}', [\App\Http\Controllers\Divisi\CancellationController::class, 'show']);
-    Route::post('/divisi/cancellations/{id}', [\App\Http\Controllers\Divisi\CancellationController::class, 'cancel']);
-    Route::get('/divisi/history', [\App\Http\Controllers\Divisi\HistoryController::class, 'index']);
-    Route::get('/divisi/permits/create', [\App\Http\Controllers\Divisi\PermitController::class, 'create']);
-    Route::post('/divisi/permits', [\App\Http\Controllers\Divisi\PermitController::class, 'store']);
-    Route::get('/divisi/permits/{id}', [\App\Http\Controllers\Divisi\PermitShowController::class, 'show']);
-    Route::get('/divisi/permits/{id}/pdf', [\App\Http\Controllers\Divisi\PermitShowController::class, 'viewPdf']);
-    Route::get('/divisi/permits/{id}/pdf/download', [\App\Http\Controllers\Divisi\PermitShowController::class, 'downloadPdf']);
-    Route::get('/divisi/permits/{id}/edit', [\App\Http\Controllers\Divisi\PermitController::class, 'edit']);
-    Route::put('/divisi/permits/{id}', [\App\Http\Controllers\Divisi\PermitController::class, 'update']);
-    Route::get('/divisi/permits/{permitId}/documents/{documentId}/download', [\App\Http\Controllers\Divisi\PermitController::class, 'downloadDocument'])->name('permits.documents.download');
 });
 
 // ===== HSE PLAN (role:staff, manager) =====

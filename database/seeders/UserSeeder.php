@@ -27,14 +27,6 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
             ],
             [
-                'name' => 'Divisi Teknik',
-                'username' => 'divisi_teknik',
-                'email' => 'divisi@inka.co.id',
-                'role' => 'divisi',
-                'site' => null,
-                'password' => Hash::make('password'),
-            ],
-            [
                 'name' => 'Staff HSE Madiun',
                 'username' => 'staff_madiun',
                 'email' => 'she.inkamdn2025@gmail.com',

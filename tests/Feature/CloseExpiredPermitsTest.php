@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Permit;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -73,15 +72,13 @@ class CloseExpiredPermitsTest extends TestCase
 
     public function test_permit_requires_start_and_end_dates(): void
     {
-        $divisi = User::factory()->create(['role' => 'divisi']);
-
-        $this->actingAs($divisi)->post('/divisi/permits', [
+        $this->post('/ajukan-permit', [
+            'divisi_pengaju' => 'Divisi Teknik',
             'tipe'           => 'Internal',
             'site'           => 'Madiun',
             'nama_pekerjaan' => 'Pekerjaan Tanpa Tanggal',
             'kontraktor'     => 'PT Contoh Kontraktor',
             'lokasi'         => 'Area Produksi',
-            'action'         => 'draft',
         ])->assertSessionHasErrors(['tanggal_mulai', 'tanggal_selesai']);
 
         $this->assertSame(0, Permit::count());

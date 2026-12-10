@@ -103,29 +103,6 @@ class PermitCancellationTest extends TestCase
         $this->assertSame('Active', $permit->fresh()->status);
     }
 
-    public function test_divisi_can_cancel_own_permit(): void
-    {
-        $divisi = User::factory()->create([
-            'role' => 'divisi',
-            'is_active' => true,
-        ]);
-
-        $permit = $this->makePermit([
-            'status' => 'Active',
-            'user_id' => $divisi->id,
-        ]);
-
-        $this->actingAs($divisi)->post("/divisi/cancellations/{$permit->id}", [
-            'cancellation_reason' => 'Pekerjaan dibatalkan oleh divisi.',
-            'tanda_tangan' => 'data:image/png;base64,AAAA',
-        ])->assertRedirect('/divisi/history');
-
-        $permit->refresh();
-        $this->assertSame('Cancelled', $permit->status);
-        $this->assertSame('Pemohon (Divisi)', $permit->cancellation_signatures[0]['role']);
-        $this->assertSame($divisi->name, $permit->cancellation_signatures[0]['name']);
-    }
-
     public function test_manager_can_cancel_active_permit(): void
     {        $manager = User::factory()->create([
             'role' => 'manager',

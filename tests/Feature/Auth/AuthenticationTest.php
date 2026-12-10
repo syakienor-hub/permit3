@@ -19,7 +19,7 @@ class AuthenticationTest extends TestCase
 
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => 'staff', 'site' => 'Madiun']);
 
         $response = $this->post('/login', [
             'username' => $user->username,
@@ -27,7 +27,19 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect('/divisi/dashboard');
+        $response->assertRedirect('/admin/dashboard');
+    }
+
+    public function test_divisi_accounts_cannot_authenticate(): void
+    {
+        $user = User::factory()->create(['role' => 'divisi']);
+
+        $this->post('/login', [
+            'username' => $user->username,
+            'password' => 'password',
+        ])->assertSessionHasErrors('username');
+
+        $this->assertGuest();
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void

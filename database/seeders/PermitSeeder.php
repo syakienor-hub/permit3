@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Permit;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -14,15 +13,7 @@ class PermitSeeder extends Seeder
 
     public function run(): void
     {
-        // Ambil user divisi (pemilik / pengaju permit)
-        $divisi = User::where('role', 'divisi')->first();
-
-        if (! $divisi) {
-            $this->command->warn('User dengan role "divisi" tidak ditemukan. Jalankan UserSeeder terlebih dahulu.');
-            return;
-        }
-
-        DB::transaction(function () use ($divisi) {
+        DB::transaction(function () {
             // Hapus seluruh data pengajuan permit yang sudah ada.
             DB::table('permit_documents')->delete();
             DB::table('classification_permit')->delete();
@@ -214,7 +205,7 @@ class PermitSeeder extends Seeder
             );
 
             $permit = Permit::create(array_merge($permitData, [
-                'user_id' => $divisi->id,
+                'user_id' => null,
             ]));
 
             $permit->forceFill([

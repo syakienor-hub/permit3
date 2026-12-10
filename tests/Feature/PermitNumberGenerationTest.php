@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Permit;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -11,22 +10,21 @@ class PermitNumberGenerationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_divisi_permits_are_numbered_per_site_per_year(): void
+    public function test_public_permits_are_numbered_per_site_per_year(): void
     {
-        $divisi = User::factory()->create(['role' => 'divisi']);
         $year = now()->year;
 
-        $this->actingAs($divisi)
-            ->post('/divisi/permits', $this->payload('Madiun'))
-            ->assertRedirect('/divisi/dashboard');
+        $this->post('/ajukan-permit', array_merge($this->payload('Madiun'), [
+            'divisi_pengaju' => 'Divisi Teknik',
+        ]))->assertRedirect();
 
-        $this->actingAs($divisi)
-            ->post('/divisi/permits', $this->payload('Banyuwangi'))
-            ->assertRedirect('/divisi/dashboard');
+        $this->post('/ajukan-permit', array_merge($this->payload('Banyuwangi'), [
+            'divisi_pengaju' => 'Divisi Teknik',
+        ]))->assertRedirect();
 
-        $this->actingAs($divisi)
-            ->post('/divisi/permits', $this->payload('Madiun'))
-            ->assertRedirect('/divisi/dashboard');
+        $this->post('/ajukan-permit', array_merge($this->payload('Madiun'), [
+            'divisi_pengaju' => 'Divisi Teknik',
+        ]))->assertRedirect();
 
         $this->assertSame([
             "WP/001/INKA-MDN/{$year}",

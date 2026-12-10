@@ -33,7 +33,6 @@ class AuthenticatedSessionController extends Controller
 
         $redirectMap = [
             'superadmin' => '/superadmin/dashboard',
-            'divisi'     => '/divisi/dashboard',
             'staff'      => '/admin/dashboard',
             'manager'    => '/admin/dashboard',
         ];
