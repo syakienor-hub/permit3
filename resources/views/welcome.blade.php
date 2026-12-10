@@ -1084,7 +1084,6 @@
         <th>Pekerjaan</th>
         <th>Lokasi</th>
         <th>PIC</th>
-        <th>No. Telepon</th>
         <th>Tgl Mulai</th>
         <th>Tgl Selesai</th>
         <th>Lama Kerja</th>
@@ -1172,7 +1171,6 @@ $contractorPayload = [
                                 <td class="text-gray-600 min-w-[220px] max-w-[320px]">{{ $contractor->nama_pekerjaan }}</td>
                                 <td class="text-gray-600">{{ $contractor->lokasi ?? '—' }}</td>
                                 <td class="text-gray-600 whitespace-nowrap">{{ $contractor->pic }}</td>
-                                <td class="text-gray-600 whitespace-nowrap">{{ $contractor->telepon }}</td>
                                 <td class="whitespace-nowrap text-gray-600">{{ $mulai ?? '—' }}</td>
                                 <td class="whitespace-nowrap text-gray-600">{{ $selesai ?? '—' }}</td>
                                 <td class="whitespace-nowrap text-gray-600">{{ $lamaKerja ? $lamaKerja . ' hari' : '—' }}</td>
