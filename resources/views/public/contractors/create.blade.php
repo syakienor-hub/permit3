@@ -87,7 +87,7 @@
 </a>
 
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Tambah Data Kontraktor</h1>
-            <p class="text-sm text-gray-500 mt-1">Isi data kontraktor dan lampirkan dokumen. Jika belum memiliki HSE Plan, Anda dapat langsung mengisi form HSE Plan di bagian bawah.</p>
+            <p class="text-sm text-gray-500 mt-1">Isi data kontraktor dan lampirkan dokumen pendukung. Dokumen HSE Plan akan direview oleh Manager HSE.</p>
         </div>
 
         @if($errors->any())
@@ -176,20 +176,23 @@
 
             <section class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="px-4 md:px-6 py-4 border-b border-gray-100">
-                    <h2 class="text-base font-semibold text-gray-800">Dokumen</h2>
-                    <p class="text-sm text-gray-400 mt-0.5">Opsional. Format PDF, DOC, XLS, atau gambar. Maksimal 10MB per file.</p>
+                    <h2 class="text-base font-semibold text-gray-800">Dokumen <span class="text-red-500">*</span></h2>
+                    <p class="text-sm text-gray-400 mt-0.5">Wajib diisi. Unggah minimal salah satu dokumen. Format PDF, DOC, XLS, atau gambar. Maksimal 10MB per file.</p>
                 </div>
                 <div class="px-4 md:px-6 py-5 grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="form-label">Dokumen HSE Plan (jika sudah ada)</label>
+                        <label class="form-label">Dokumen HSE Plan <span class="text-red-500">*</span></label>
                         <input type="file" name="hse_plan_file" class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
                         <p class="text-xs text-gray-400 mt-1.5">Upload jika perusahaan Anda sudah memiliki dokumen HSE Plan. Dokumen ini akan langsung masuk antrean review Manager HSE.</p>
                     </div>
                     <div>
-                        <label class="form-label">Dokumen Lainnya</label>
+                        <label class="form-label">Dokumen Lainnya <span class="text-red-500">*</span></label>
                         <input type="file" name="dokumen_lainnya[]" class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" multiple>
                         <p class="text-xs text-gray-400 mt-1.5">Misalnya NPWP, izin usaha, atau dokumen pendukung lainnya.</p>
                     </div>
+                </div>
+                <div class="px-4 md:px-6 pb-4 -mt-2">
+                    <p class="field-error" data-error-for="dokumen_required">@error('dokumen_required'){{ $message }}@enderror</p>
                 </div>
             </section>
 
@@ -246,6 +249,32 @@
                 });
             });
 
+            const hsePlanFile = form.querySelector('[name="hse_plan_file"]');
+            const otherFiles = form.querySelector('[name="dokumen_lainnya[]"]');
+            const dokumenError = form.querySelector('[data-error-for="dokumen_required"]');
+
+            function hasDocument() {
+                return (hsePlanFile && hsePlanFile.files.length > 0)
+                    || (otherFiles && otherFiles.files.length > 0);
+            }
+
+            function clearDocumentError() {
+                if (hsePlanFile) hsePlanFile.classList.remove('is-invalid');
+                if (otherFiles) otherFiles.classList.remove('is-invalid');
+                if (dokumenError) {
+                    dokumenError.textContent = '';
+                    dokumenError.classList.remove('is-visible');
+                }
+            }
+
+            [hsePlanFile, otherFiles].forEach(function (field) {
+                if (!field) return;
+
+                field.addEventListener('change', function () {
+                    if (hasDocument()) clearDocumentError();
+                });
+            });
+
             form.addEventListener('submit', function (event) {
                 let firstInvalid = null;
 
@@ -257,6 +286,18 @@
                         clearError(field);
                     }
                 });
+
+                if (!hasDocument()) {
+                    if (hsePlanFile) hsePlanFile.classList.add('is-invalid');
+                    if (otherFiles) otherFiles.classList.add('is-invalid');
+                    if (dokumenError) {
+                        dokumenError.textContent = 'Unggah minimal salah satu dokumen (HSE Plan atau dokumen lainnya).';
+                        dokumenError.classList.add('is-visible');
+                    }
+                    if (!firstInvalid) firstInvalid = hsePlanFile || otherFiles;
+                } else {
+                    clearDocumentError();
+                }
 
                 if (firstInvalid) {
                     event.preventDefault();

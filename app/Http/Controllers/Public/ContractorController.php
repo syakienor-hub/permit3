@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ContractorController extends Controller
 {
@@ -46,6 +47,12 @@ class ContractorController extends Controller
             'dokumen_lainnya' => 'nullable|array',
             'dokumen_lainnya.*' => self::FILE_RULES,
         ]);
+
+        if (! $request->hasFile('hse_plan_file') && ! $request->hasFile('dokumen_lainnya')) {
+            throw ValidationException::withMessages([
+                'dokumen_required' => 'Unggah minimal salah satu dokumen (HSE Plan atau dokumen lainnya).',
+            ]);
+        }
 
         $contractor = DB::transaction(function () use ($request) {
             $contractor = Contractor::create([

@@ -31,7 +31,7 @@ class ContractorTest extends TestCase
         $this->get('/data-kontraktor')
             ->assertOk()
             ->assertSee('Tambah Data Kontraktor')
-            ->assertSee('Isi Form HSE Plan');
+            ->assertSee('Dokumen');
     }
 
     public function test_contractor_with_existing_hse_plan_goes_to_review_manager(): void
@@ -73,9 +73,21 @@ class ContractorTest extends TestCase
             ->assertSee('Cek Status HSE Plan');
     }
 
-    public function test_contractor_without_hse_plan_is_asked_to_fill_the_form(): void
+    public function test_contractor_submission_requires_at_least_one_document(): void
     {
         $response = $this->post('/data-kontraktor', $this->validPayload());
+
+        $response->assertSessionHasErrors('dokumen_required');
+        $this->assertDatabaseCount('contractors', 0);
+    }
+
+    public function test_contractor_without_hse_plan_is_asked_to_fill_the_form(): void
+    {
+        $response = $this->post('/data-kontraktor', $this->validPayload([
+            'dokumen_lainnya' => [
+                UploadedFile::fake()->create('npwp.pdf', 100, 'application/pdf'),
+            ],
+        ]));
 
         $response->assertRedirect();
 
