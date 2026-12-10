@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             PermitSeeder::class,
             HsePlanSeeder::class,
             ContractorSeeder::class,
+            WorkInspectionSeeder::class,
         ]);
     }
 }

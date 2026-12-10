@@ -65,7 +65,7 @@ class ContractorSeeder extends Seeder
             }
         }
 
-        $this->command->info('ContractorSeeder: 8 contoh kontraktor berhasil dibuat.');
+        $this->command->info('ContractorSeeder: 8 contoh kontraktor berhasil dibuat (approved, pending, on hold, nonaktif).');
     }
 
     private function createApprovedPlan(Contractor $contractor, array $data): HsePlan
@@ -157,6 +157,7 @@ class ContractorSeeder extends Seeder
         return [
             [
                 'key' => '01',
+                'approval_status' => Contractor::APPROVAL_PENDING,
                 'vendor' => 'PT Karya Presisi Nusantara',
                 'pic' => 'Andi Prasetyo',
                 'jenis_pekerjaan' => 'ketinggian',
@@ -173,6 +174,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '02',
+                'approval_status' => Contractor::APPROVAL_PENDING,
                 'vendor' => 'CV Teknik Mandiri',
                 'pic' => 'Siti Rahmawati',
                 'jenis_pekerjaan' => 'panas',
@@ -189,6 +191,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '03',
+                'approval_status' => Contractor::APPROVAL_APPROVED,
                 'vendor' => 'PT Sinar Baja Perkasa',
                 'pic' => 'Dedi Kurniawan',
                 'jenis_pekerjaan' => 'panas',
@@ -214,6 +217,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '04',
+                'approval_status' => Contractor::APPROVAL_APPROVED,
                 'vendor' => 'PT Mitra Listrik Utama',
                 'pic' => 'Rizky Ramadhan',
                 'jenis_pekerjaan' => 'tegangan_tinggi',
@@ -239,6 +243,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '05',
+                'approval_status' => Contractor::APPROVAL_ON_HOLD,
                 'vendor' => 'CV Bangun Sejahtera',
                 'pic' => 'Agus Setiawan',
                 'jenis_pekerjaan' => 'galian',
@@ -264,6 +269,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '06',
+                'approval_status' => Contractor::APPROVAL_APPROVED,
                 'vendor' => 'PT Nusa Kimia Persada',
                 'pic' => 'Nur Aisyah',
                 'jenis_pekerjaan' => 'ruang_terbatas',
@@ -289,6 +295,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '07',
+                'approval_status' => Contractor::APPROVAL_INACTIVE,
                 'vendor' => 'CV Ruang Terbatas Teknik',
                 'pic' => 'Hendra Wijaya',
                 'jenis_pekerjaan' => 'ruang_terbatas',
@@ -305,6 +312,7 @@ class ContractorSeeder extends Seeder
             ],
             [
                 'key' => '08',
+                'approval_status' => Contractor::APPROVAL_ON_HOLD,
                 'vendor' => 'PT Radiografi Nusantara',
                 'pic' => 'Bayu Saputra',
                 'jenis_pekerjaan' => 'radiasi',
