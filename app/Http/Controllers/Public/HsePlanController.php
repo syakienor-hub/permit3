@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
 
 class HsePlanController extends Controller
 {
-    private const FILE_RULES = 'file|max:10240|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png';
+    private const FILE_RULES = ['file', 'max:10240', 'mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png'];
 
     public function create(Request $request)
     {
@@ -55,16 +55,16 @@ class HsePlanController extends Controller
             'tanggap_darurat' => 'nullable|boolean',
             'struktur_organisasi' => 'nullable|boolean',
             'tanda_tangan' => 'required|string',
-            'jsa_file' => 'nullable|' . self::FILE_RULES,
+            'jsa_file' => array_merge(['nullable'], self::FILE_RULES),
             'sertifikat_personil' => 'nullable|array',
             'sertifikat_personil.*' => self::FILE_RULES,
             'sertifikat_peralatan' => 'nullable|array',
             'sertifikat_peralatan.*' => self::FILE_RULES,
-            'msds_file' => [Rule::requiredIf($request->boolean('bahan_b3')), self::FILE_RULES],
-            'limbah_b3_file' => [Rule::requiredIf($request->boolean('limbah_b3')), self::FILE_RULES],
-            'prosedur_kerja_file' => [Rule::requiredIf($request->boolean('prosedur_kerja')), self::FILE_RULES],
-            'inspeksi_file' => [Rule::requiredIf($request->boolean('rencana_inspeksi')), self::FILE_RULES],
-            'struktur_file' => [Rule::requiredIf($request->boolean('struktur_organisasi')), self::FILE_RULES],
+            'msds_file' => array_merge([Rule::requiredIf($request->boolean('bahan_b3'))], self::FILE_RULES),
+            'limbah_b3_file' => array_merge([Rule::requiredIf($request->boolean('limbah_b3'))], self::FILE_RULES),
+            'prosedur_kerja_file' => array_merge([Rule::requiredIf($request->boolean('prosedur_kerja'))], self::FILE_RULES),
+            'inspeksi_file' => array_merge([Rule::requiredIf($request->boolean('rencana_inspeksi'))], self::FILE_RULES),
+            'struktur_file' => array_merge([Rule::requiredIf($request->boolean('struktur_organisasi'))], self::FILE_RULES),
             'contractor_ref' => 'nullable|string|max:40',
         ]);
         
