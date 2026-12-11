@@ -1117,6 +1117,7 @@
                                     'Review Manager' => 'bg-orange-50 text-orange-700 border-orange-200/70',
                                     'HSE Plan Diajukan' => 'bg-blue-50 text-blue-700 border-blue-200/70',
                                     'HSE Plan Final' => 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+                                    'Expired' => 'bg-gray-100 text-gray-600 border-gray-200',
                                 ];
                                 $contractorStatusBadge = $contractorStatusMap[$contractor->status] ?? 'bg-gray-100 text-gray-600 border-gray-200';
 

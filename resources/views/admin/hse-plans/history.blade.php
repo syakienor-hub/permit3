@@ -50,6 +50,11 @@
             @selected(request('status') === \App\Models\HsePlan::STATUS_REJECTED)>
         Ditolak
     </option>
+
+    <option value="{{ \App\Models\HsePlan::STATUS_EXPIRED }}"
+            @selected(request('status') === \App\Models\HsePlan::STATUS_EXPIRED)>
+        Kedaluwarsa
+    </option>
 </select>
 
 
@@ -144,10 +149,16 @@
                     <tbody>
                         @foreach($hsePlans as $hsePlan)
                             @php
-                                $badge = $hsePlan->status === \App\Models\HsePlan::STATUS_APPROVED
-                                    ? 'bg-green-100 text-green-700'
-                                    : 'bg-red-100 text-red-700';
-                                $label = $hsePlan->status === \App\Models\HsePlan::STATUS_APPROVED ? 'Disetujui' : 'Ditolak';
+                                $badge = match ($hsePlan->status) {
+                                    \App\Models\HsePlan::STATUS_APPROVED => 'bg-green-100 text-green-700',
+                                    \App\Models\HsePlan::STATUS_EXPIRED => 'bg-gray-100 text-gray-600',
+                                    default => 'bg-red-100 text-red-700',
+                                };
+                                $label = match ($hsePlan->status) {
+                                    \App\Models\HsePlan::STATUS_APPROVED => 'Disetujui',
+                                    \App\Models\HsePlan::STATUS_EXPIRED => 'Kedaluwarsa',
+                                    default => 'Ditolak',
+                                };
                             @endphp
                             <tr class="cursor-pointer transition-colors" onclick="window.location='/admin/hse-plans/{{ $hsePlan->id }}'">
                                 <td class="whitespace-nowrap">

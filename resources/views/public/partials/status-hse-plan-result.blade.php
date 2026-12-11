@@ -17,6 +17,10 @@
             'label' => 'Perlu Revisi',
             'class' => 'bg-amber-100 text-amber-700'
         ],
+        'Expired' => [
+            'label' => 'Kedaluwarsa',
+            'class' => 'bg-gray-100 text-gray-600'
+        ],
     ];
 
     $status = $statusMap[$hsePlan->status]
@@ -78,6 +82,17 @@
                     {{ $hsePlan->reviewed_at->format('d/m/Y H:i') }}
                 </p>
             @endif
+        </div>
+
+    {{-- STATUS KEDALUWARSA --}}
+    @elseif($hsePlan->status === 'Expired')
+        <div class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 mb-4">
+            <h2 class="font-bold text-gray-800">
+                HSE Plan Kedaluwarsa
+            </h2>
+            <p class="text-sm text-gray-600 mt-1">
+                Masa berlaku pekerjaan pada HSE Plan ini telah berakhir.
+            </p>
         </div>
     @endif
 

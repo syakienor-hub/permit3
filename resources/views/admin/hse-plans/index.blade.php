@@ -149,11 +149,13 @@
                                 $badge = match($hsePlan->status) {
                                     \App\Models\HsePlan::STATUS_APPROVED => 'bg-green-100 text-green-700',
                                     \App\Models\HsePlan::STATUS_REJECTED => 'bg-red-100 text-red-700',
+                                    \App\Models\HsePlan::STATUS_EXPIRED => 'bg-gray-100 text-gray-600',
                                     default => 'bg-orange-100 text-orange-700',
                                 };
                                 $label = match($hsePlan->status) {
                                     \App\Models\HsePlan::STATUS_APPROVED => 'Disetujui',
                                     \App\Models\HsePlan::STATUS_REJECTED => 'Ditolak',
+                                    \App\Models\HsePlan::STATUS_EXPIRED => 'Kedaluwarsa',
                                     default => 'Menunggu Review',
                                 };
                             @endphp
