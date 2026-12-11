@@ -27,7 +27,7 @@ class HsePlanController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'no_po' => 'nullable|string|max:100',
+            'no_po' => 'required|string|max:100',
             'site' => 'required|in:Madiun,Banyuwangi',
             'tipe' => 'required|in:Internal,Eksternal',
             'divisi_pengaju' => 'required|string|max:255',
@@ -48,12 +48,12 @@ class HsePlanController extends Controller
             'peralatan' => 'required|array|min:1',
             'peralatan.*.nama' => 'required|string|max:255',
             'peralatan.*.jumlah' => 'required|string|max:50',
-            'bahan_b3' => 'nullable|boolean',
-            'limbah_b3' => 'nullable|boolean',
-            'prosedur_kerja' => 'nullable|boolean',
-            'rencana_inspeksi' => 'nullable|boolean',
-            'tanggap_darurat' => 'nullable|boolean',
-            'struktur_organisasi' => 'nullable|boolean',
+            'bahan_b3' => 'required|boolean',
+            'limbah_b3' => 'required|boolean',
+            'prosedur_kerja' => 'required|boolean',
+            'rencana_inspeksi' => 'required|boolean',
+            'tanggap_darurat' => 'required|boolean',
+            'struktur_organisasi' => 'required|boolean',
             'tanda_tangan' => 'required|string',
             'jsa_file' => array_merge(['nullable'], self::FILE_RULES),
             'sertifikat_personil' => 'nullable|array',

@@ -232,6 +232,7 @@ class ContractorTest extends TestCase
     private function hsePlanPayload(): array
     {
         return [
+            'no_po' => 'PO-001',
             'site' => 'Madiun',
             'tipe' => 'Eksternal',
             'divisi_pengaju' => 'Kontraktor',

@@ -162,8 +162,8 @@
                 </div>
                 <div class="px-4 md:px-6 py-5 grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="form-label">1. Nomor PO</label>
-                        <input type="text" name="no_po" class="form-input" value="{{ old('no_po') }}" placeholder="Nomor purchase order">
+                        <label class="form-label">1. Nomor PO <span class="text-red-500">*</span></label>
+                        <input type="text" name="no_po" class="form-input" value="{{ old('no_po') }}" placeholder="Nomor purchase order" required>
                     </div>
                     <div class="md:col-span-2">
                         <label class="form-label">2. Deskripsi Pekerjaan <span class="text-red-500">*</span></label>
@@ -173,19 +173,19 @@
                         <p class="form-label mb-2">3. Lama Pekerjaan <span class="text-red-500">*</span></p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 mb-1">a. Tanggal Mulai</label>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">a. Tanggal Mulai <span class="text-red-500">*</span></label>
                                 <input type="date" name="tanggal_mulai" class="form-input" value="{{ old('tanggal_mulai', $prefill?->tanggal_mulai?->format('Y-m-d')) }}" required>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 mb-1">Tanggal Selesai</label>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">Tanggal Selesai <span class="text-red-500">*</span></label>
                                 <input type="date" name="tanggal_selesai" class="form-input" value="{{ old('tanggal_selesai', $prefill?->tanggal_selesai?->format('Y-m-d')) }}" required>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai</label>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai <span class="text-red-500">*</span></label>
                                 <input type="time" name="jam_mulai" class="form-input" value="{{ old('jam_mulai') }}" required>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai</label>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai <span class="text-red-500">*</span></label>
                                 <input type="time" name="jam_selesai" class="form-input" value="{{ old('jam_selesai') }}" required>
                             </div>
                         </div>
@@ -237,7 +237,7 @@
             <section class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="px-4 md:px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-base font-semibold text-gray-800">6. Nama &amp; Tugas Setiap Personil</h2>
+                        <h2 class="text-base font-semibold text-gray-800">6. Nama &amp; Tugas Setiap Personil <span class="text-red-500">*</span></h2>
                         <p class="text-sm text-gray-400 mt-0.5">Lampirkan sertifikat keahlian setiap personil pada bagian dokumen</p>
                     </div>
                     <button type="button" onclick="addPersonil()" class="text-sm font-semibold text-inka-navy hover:underline whitespace-nowrap">+ Tambah</button>
@@ -256,9 +256,9 @@
             </section>
 
             {{-- APD --}}
-            <section class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+            <section id="apd-section" class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="px-4 md:px-6 py-4 border-b border-gray-100">
-                    <h2 class="text-base font-semibold text-gray-800">7. Jenis APD yang Digunakan</h2>
+                    <h2 class="text-base font-semibold text-gray-800">7. Jenis APD yang Digunakan <span class="text-red-500">*</span></h2>
                     <p class="text-sm text-gray-400 mt-0.5">Pilih minimal satu APD</p>
                 </div>
                 <div class="px-4 md:px-6 py-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -273,6 +273,7 @@
                         <span class="text-sm text-gray-500 shrink-0">Lainnya:</span>
                         <input type="text" name="apd_lainnya" class="form-input" value="{{ old('apd_lainnya') }}" placeholder="Sebutkan APD tambahan...">
                     </div>
+                    <p id="apd-error" class="col-span-full text-sm text-red-500 hidden">Pilih minimal satu APD sebelum mengirim.</p>
                 </div>
             </section>
 
@@ -280,7 +281,7 @@
             <section class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="px-4 md:px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-base font-semibold text-gray-800">8. Daftar Peralatan Kerja</h2>
+                        <h2 class="text-base font-semibold text-gray-800">8. Daftar Peralatan Kerja <span class="text-red-500">*</span></h2>
                         <p class="text-sm text-gray-400 mt-0.5">Lampirkan sertifikat peralatan yang dipersyaratkan</p>
                     </div>
                     <button type="button" onclick="addPeralatan()" class="text-sm font-semibold text-inka-navy hover:underline whitespace-nowrap">+ Tambah</button>
@@ -328,10 +329,10 @@
                                 $number = 10 + $loop->index;
                             @endphp
                             <div>
-                                <p class="text-sm font-semibold text-gray-700">{{ $number }}. {{ $item['label'] }}</p>
+                                <p class="text-sm font-semibold text-gray-700">{{ $number }}. {{ $item['label'] }} <span class="text-red-500">*</span></p>
                                 <div class="mt-2 flex items-center gap-5">
                                     <label class="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
-                                        <input type="radio" name="{{ $item['field'] }}" value="1" @checked($hasAnswer && $isYes) @if($item['file']) onchange="toggleFile('{{ $item['file_id'] }}', true)" @endif
+                                        <input type="radio" name="{{ $item['field'] }}" value="1" @checked($hasAnswer && $isYes) @if($item['file']) onchange="toggleFile('{{ $item['file_id'] }}', true)" @endif required
                                             class="w-4 h-4 text-inka-navy border-gray-300 focus:ring-inka-navy">
                                         Ya
                                     </label>
@@ -363,7 +364,7 @@
     <div class="px-4 md:px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-3">
         <div>
             <h2 class="text-base font-semibold text-gray-800">
-                Pengesahan
+                Pengesahan <span class="text-red-500">*</span>
             </h2>
             <p class="text-sm text-gray-400 mt-0.5">
                 Diisi dan ditandatangani oleh Kontraktor sebagai bagian dari pengajuan HSE Plan.
@@ -571,11 +572,25 @@
             };
 
             document.getElementById('hse-plan-form').addEventListener('submit', function (e) {
-                if (!hasDrawn) {
-                    e.preventDefault();
-                    document.getElementById('signature-error').classList.remove('hidden');
-                    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                let invalid = false;
+
+                const apdError = document.getElementById('apd-error');
+                const hasApd = document.querySelectorAll('input[name="apd[]"]:checked').length > 0;
+                if (!hasApd) {
+                    if (apdError) apdError.classList.remove('hidden');
+                    if (!invalid) document.getElementById('apd-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    invalid = true;
+                } else if (apdError) {
+                    apdError.classList.add('hidden');
                 }
+
+                if (!hasDrawn) {
+                    document.getElementById('signature-error').classList.remove('hidden');
+                    if (!invalid) container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    invalid = true;
+                }
+
+                if (invalid) e.preventDefault();
             });
         })();
     </script>

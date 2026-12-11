@@ -56,7 +56,7 @@ class HsePlanTest extends TestCase
             ->assertSee($hsePlan->no_hse_plan);
     }
 
-    public function test_hse_plan_can_be_submitted_without_documents_and_unanswered_questions(): void
+    public function test_hse_plan_can_be_submitted_without_documents(): void
     {
         Storage::fake('local');
 
@@ -65,12 +65,6 @@ class HsePlanTest extends TestCase
             $payload['jsa_file'],
             $payload['sertifikat_personil'],
             $payload['sertifikat_peralatan'],
-            $payload['bahan_b3'],
-            $payload['limbah_b3'],
-            $payload['prosedur_kerja'],
-            $payload['rencana_inspeksi'],
-            $payload['tanggap_darurat'],
-            $payload['struktur_organisasi'],
         );
 
         $this->post('/ajukan-hse-plan', $payload)->assertRedirect();
