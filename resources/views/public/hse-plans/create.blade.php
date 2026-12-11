@@ -28,6 +28,9 @@
         }
         .form-input:focus { outline: none; border-color: #111d33; box-shadow: 0 0 0 3px rgba(17,29,51,0.08); }
         .form-input:disabled { background: #f9fafb; color: #9ca3af; }
+        .form-input.is-invalid { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.10); }
+        input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.10); }
+        .section-invalid { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.10); }
     </style>
 </head>
 <body class="bg-slate-50 text-gray-900 min-h-screen">
@@ -148,7 +151,12 @@
             </div>
         @endif
 
-        <form action="/ajukan-hse-plan" method="POST" enctype="multipart/form-data" id="hse-plan-form" class="space-y-5">
+        <div id="client-error-summary" class="mb-6 bg-red-50 border border-red-200 rounded-xl px-5 py-4 hidden">
+            <p class="text-sm font-semibold text-red-700">Ada yang perlu diperbaiki:</p>
+            <p class="text-sm text-red-600 mt-0.5">Lengkapi semua kolom bertanda <span class="text-red-500 font-semibold">*</span> sebelum mengirim.</p>
+        </div>
+
+        <form action="/ajukan-hse-plan" method="POST" enctype="multipart/form-data" id="hse-plan-form" class="space-y-5" novalidate>
             @csrf
             @if($prefill)
                 <input type="hidden" name="contractor_ref" value="{{ $prefill->token }}">
@@ -571,26 +579,89 @@
                 placeholder.classList.remove('hidden');
             };
 
-            document.getElementById('hse-plan-form').addEventListener('submit', function (e) {
-                let invalid = false;
+            const hseForm = document.getElementById('hse-plan-form');
 
+            function fieldGroup(field) {
+                if (field.type !== 'radio') return [field];
+                return Array.from(hseForm.querySelectorAll('input[type="radio"][name="' + field.name + '"]'));
+            }
+
+            function validateField(field) {
+                const group = fieldGroup(field);
+                let valid;
+
+                if (field.type === 'radio') {
+                    valid = group.some(function (input) { return input.checked; });
+                } else if (field.type === 'file') {
+                    valid = field.files && field.files.length > 0;
+                } else {
+                    valid = (field.value || '').trim() !== '';
+                }
+
+                group.forEach(function (input) {
+                    input.classList.toggle('is-invalid', !valid);
+                });
+
+                return valid;
+            }
+
+            hseForm.querySelectorAll('[required]').forEach(function (field) {
+                const handler = function () { validateField(field); };
+                field.addEventListener('input', handler);
+                field.addEventListener('change', handler);
+            });
+
+            hseForm.querySelectorAll('input[name="apd[]"]').forEach(function (checkbox) {
+                checkbox.addEventListener('change', function () {
+                    const section = document.getElementById('apd-section');
+                    const error = document.getElementById('apd-error');
+                    if (hseForm.querySelectorAll('input[name="apd[]"]:checked').length > 0) {
+                        if (section) section.classList.remove('section-invalid');
+                        if (error) error.classList.add('hidden');
+                    }
+                });
+            });
+
+            hseForm.addEventListener('submit', function (e) {
+                let invalid = false;
+                let firstInvalid = null;
+
+                hseForm.querySelectorAll('[required]').forEach(function (field) {
+                    if (!validateField(field)) {
+                        invalid = true;
+                        if (!firstInvalid) firstInvalid = fieldGroup(field)[0] || field;
+                    }
+                });
+
+                const apdSection = document.getElementById('apd-section');
                 const apdError = document.getElementById('apd-error');
-                const hasApd = document.querySelectorAll('input[name="apd[]"]:checked').length > 0;
+                const hasApd = hseForm.querySelectorAll('input[name="apd[]"]:checked').length > 0;
                 if (!hasApd) {
-                    if (apdError) apdError.classList.remove('hidden');
-                    if (!invalid) document.getElementById('apd-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
                     invalid = true;
-                } else if (apdError) {
-                    apdError.classList.add('hidden');
+                    if (apdSection) apdSection.classList.add('section-invalid');
+                    if (apdError) apdError.classList.remove('hidden');
+                    if (!firstInvalid) firstInvalid = apdSection;
+                } else {
+                    if (apdSection) apdSection.classList.remove('section-invalid');
+                    if (apdError) apdError.classList.add('hidden');
                 }
 
                 if (!hasDrawn) {
                     document.getElementById('signature-error').classList.remove('hidden');
-                    if (!invalid) container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (!invalid) firstInvalid = container;
                     invalid = true;
                 }
 
-                if (invalid) e.preventDefault();
+                const summary = document.getElementById('client-error-summary');
+                if (summary) summary.classList.toggle('hidden', !invalid);
+
+                if (invalid) {
+                    e.preventDefault();
+                    if (firstInvalid) {
+                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (typeof firstInvalid.focus === 'function') firstInvalid.focus({ preventScroll: true });
+                    }
+                }
             });
         })();
     </script>
