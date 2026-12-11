@@ -48,7 +48,7 @@ class ContractorController extends Controller
             'dokumen_lainnya.*' => self::FILE_RULES,
         ]);
 
-        if (! $request->hasFile('hse_plan_file') && ! $request->hasFile('dokumen_lainnya')) {
+        if ($request->input('action') !== 'isi_form' && ! $request->hasFile('hse_plan_file') && ! $request->hasFile('dokumen_lainnya')) {
             throw ValidationException::withMessages([
                 'dokumen_required' => 'Unggah minimal salah satu dokumen (HSE Plan atau dokumen lainnya).',
             ]);

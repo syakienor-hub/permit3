@@ -31,7 +31,8 @@ class ContractorTest extends TestCase
         $this->get('/data-kontraktor')
             ->assertOk()
             ->assertSee('Tambah Data Kontraktor')
-            ->assertSee('Dokumen');
+            ->assertSee('Dokumen')
+            ->assertSee('Isi Form HSE Plan');
     }
 
     public function test_contractor_with_existing_hse_plan_goes_to_review_manager(): void
@@ -79,6 +80,21 @@ class ContractorTest extends TestCase
 
         $response->assertSessionHasErrors('dokumen_required');
         $this->assertDatabaseCount('contractors', 0);
+    }
+
+    public function test_fill_hse_plan_action_can_skip_document_upload(): void
+    {
+        $response = $this->post('/data-kontraktor', $this->validPayload([
+            'action' => 'isi_form',
+        ]));
+
+        $response->assertRedirect();
+
+        $contractor = Contractor::firstOrFail();
+
+        $response->assertRedirect('/ajukan-hse-plan?ref=' . $contractor->token);
+        $this->assertSame(Contractor::STATUS_WAITING, $contractor->status);
+        $this->assertDatabaseCount('contractor_documents', 0);
     }
 
     public function test_contractor_without_hse_plan_is_asked_to_fill_the_form(): void
