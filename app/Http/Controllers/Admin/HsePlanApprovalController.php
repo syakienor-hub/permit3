@@ -92,7 +92,7 @@ $hsePlans = $query
                 HsePlan::STATUS_APPROVED,
                 HsePlan::STATUS_REJECTED,
                 HsePlan::STATUS_REVISION,
-                HsePlan::STATUS_EXPIRED,
+                HsePlan::STATUS_CLOSED,
             ]);
 
         if ($request->filled('site')) {
@@ -106,7 +106,7 @@ if (
         HsePlan::STATUS_APPROVED,
         HsePlan::STATUS_REJECTED,
         HsePlan::STATUS_REVISION,
-        HsePlan::STATUS_EXPIRED,
+        HsePlan::STATUS_CLOSED,
     ], true)
 ) {
     $query->where('status', $request->status);

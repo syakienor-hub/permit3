@@ -10,7 +10,7 @@ class HsePlan extends Model
     public const STATUS_APPROVED = 'Approved';
 public const STATUS_REJECTED = 'Rejected';
 public const STATUS_REVISION = 'Perlu Revisi';
-public const STATUS_EXPIRED = 'Expired';
+public const STATUS_CLOSED = 'Closed';
 
     public const SITES = ['Madiun', 'Banyuwangi'];
 

@@ -72,29 +72,29 @@ Artisan::command('permits:close-expired', function () {
 })->purpose('Tutup otomatis permit Active yang sudah lewat tanggal selesai');
 
 /*
- * Tandai HSE Plan yang sudah disetujui sebagai kedaluwarsa setelah
+ * Tutup HSE Plan yang sudah disetujui (Closed) setelah
  * tanggal pekerjaan selesai lewat. tanggal_selesai tetap inklusif.
  */
 Artisan::command('hse-plans:close-expired', function () {
     $expired = HsePlan::where('status', HsePlan::STATUS_APPROVED)
         ->whereDate('tanggal_selesai', '<', today())
-        ->update(['status' => HsePlan::STATUS_EXPIRED]);
+        ->update(['status' => HsePlan::STATUS_CLOSED]);
 
-    $this->info("HSE Plan kedaluwarsa: {$expired}");
+    $this->info("HSE Plan ditutup otomatis: {$expired}");
 })->purpose('Tandai HSE Plan Approved yang sudah lewat tanggal selesai');
 
 /*
  * Nonaktifkan data kontraktor yang masa pekerjaannya sudah selesai.
  */
 Artisan::command('contractors:close-expired', function () {
-    $expired = Contractor::where('status', '!=', Contractor::STATUS_EXPIRED)
+    $expired = Contractor::where('status', '!=', Contractor::STATUS_CLOSED)
         ->whereDate('tanggal_selesai', '<', today())
         ->update([
-            'status' => Contractor::STATUS_EXPIRED,
+            'status' => Contractor::STATUS_CLOSED,
             'approval_status' => Contractor::APPROVAL_INACTIVE,
         ]);
 
-    $this->info("Data kontraktor kedaluwarsa: {$expired}");
+    $this->info("Data kontraktor ditutup otomatis: {$expired}");
 })->purpose('Nonaktifkan data kontraktor yang sudah lewat tanggal selesai');
 
 Schedule::command('permits:close-expired')->dailyAt('00:05')->withoutOverlapping();

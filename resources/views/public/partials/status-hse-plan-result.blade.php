@@ -17,8 +17,8 @@
             'label' => 'Perlu Revisi',
             'class' => 'bg-amber-100 text-amber-700'
         ],
-        'Expired' => [
-            'label' => 'Kedaluwarsa',
+        'Closed' => [
+            'label' => 'Closed',
             'class' => 'bg-gray-100 text-gray-600'
         ],
     ];
@@ -84,11 +84,11 @@
             @endif
         </div>
 
-    {{-- STATUS KEDALUWARSA --}}
-    @elseif($hsePlan->status === 'Expired')
+    {{-- STATUS CLOSED --}}
+    @elseif($hsePlan->status === 'Closed')
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 mb-4">
             <h2 class="font-bold text-gray-800">
-                HSE Plan Kedaluwarsa
+                HSE Plan Closed
             </h2>
             <p class="text-sm text-gray-600 mt-1">
                 Masa berlaku pekerjaan pada HSE Plan ini telah berakhir.

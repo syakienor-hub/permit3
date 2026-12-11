@@ -21,7 +21,7 @@ class CloseExpiredDocumentsTest extends TestCase
 
         $this->artisan('hse-plans:close-expired')->assertExitCode(0);
 
-        $this->assertSame(HsePlan::STATUS_EXPIRED, $hsePlan->fresh()->status);
+        $this->assertSame(HsePlan::STATUS_CLOSED, $hsePlan->fresh()->status);
     }
 
     public function test_hse_plan_ending_today_or_later_is_not_expired(): void
@@ -62,7 +62,7 @@ class CloseExpiredDocumentsTest extends TestCase
         $this->artisan('contractors:close-expired')->assertExitCode(0);
 
         $contractor->refresh();
-        $this->assertSame(Contractor::STATUS_EXPIRED, $contractor->status);
+        $this->assertSame(Contractor::STATUS_CLOSED, $contractor->status);
         $this->assertSame(Contractor::APPROVAL_INACTIVE, $contractor->approval_status);
     }
 

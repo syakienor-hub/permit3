@@ -11,7 +11,7 @@ class Contractor extends Model
     public const STATUS_REVIEW = 'Review Manager';
     public const STATUS_FORM_SUBMITTED = 'HSE Plan Diajukan';
     public const STATUS_FINAL = 'HSE Plan Final';
-    public const STATUS_EXPIRED = 'Expired';
+    public const STATUS_CLOSED = 'Closed';
 
     // Status approval Data Kontraktor oleh Manager HSE
     public const APPROVAL_PENDING = 'pending';

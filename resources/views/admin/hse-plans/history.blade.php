@@ -51,9 +51,9 @@
         Ditolak
     </option>
 
-    <option value="{{ \App\Models\HsePlan::STATUS_EXPIRED }}"
-            @selected(request('status') === \App\Models\HsePlan::STATUS_EXPIRED)>
-        Kedaluwarsa
+    <option value="{{ \App\Models\HsePlan::STATUS_CLOSED }}"
+            @selected(request('status') === \App\Models\HsePlan::STATUS_CLOSED)>
+        Closed
     </option>
 </select>
 
@@ -151,12 +151,12 @@
                             @php
                                 $badge = match ($hsePlan->status) {
                                     \App\Models\HsePlan::STATUS_APPROVED => 'bg-green-100 text-green-700',
-                                    \App\Models\HsePlan::STATUS_EXPIRED => 'bg-gray-100 text-gray-600',
+                                    \App\Models\HsePlan::STATUS_CLOSED => 'bg-gray-100 text-gray-600',
                                     default => 'bg-red-100 text-red-700',
                                 };
                                 $label = match ($hsePlan->status) {
                                     \App\Models\HsePlan::STATUS_APPROVED => 'Disetujui',
-                                    \App\Models\HsePlan::STATUS_EXPIRED => 'Kedaluwarsa',
+                                    \App\Models\HsePlan::STATUS_CLOSED => 'Closed',
                                     default => 'Ditolak',
                                 };
                             @endphp
