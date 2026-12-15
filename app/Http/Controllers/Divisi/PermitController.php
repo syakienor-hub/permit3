@@ -35,15 +35,8 @@ class PermitController extends Controller
             'tanda_tangan'     => 'nullable|string',
         ]);
 
-        // Validasi dokumen: wajib untuk Eksternal, opsional untuk Internal
-        if ($request->input('tipe') === 'Eksternal') {
-            $request->validate([
-                'dokumen'               => 'required|array|min:1',
-                'dokumen.*.nama'        => 'required|string|max:255',
-                'dokumen.*.deskripsi'   => 'required|string|max:500',
-                'dokumen.*.file'        => 'required|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,gif',
-            ]);
-        } elseif ($request->has('dokumen')) {
+        // Dokumen pendukung bersifat opsional untuk Internal maupun Eksternal.
+        if ($request->has('dokumen')) {
             $request->validate([
                 'dokumen'               => 'array',
                 'dokumen.*.nama'        => 'required|string|max:255',
@@ -176,7 +169,7 @@ class PermitController extends Controller
             'tanda_tangan'     => 'nullable|string',
         ]);
 
-        // Validasi dokumen baru: wajib untuk Eksternal, opsional untuk Internal
+        // Dokumen pendukung (baru) bersifat opsional untuk semua tipe permit.
         $hasNewDocs = !empty($request->file('dokumen'));
 
         if ($hasNewDocs) {
@@ -269,14 +262,6 @@ class PermitController extends Controller
                 'submitted_at' => $status === 'Draft' ? $permit->submitted_at : now(),
             ])->save();
         });
-
-        // Validasi minimal 1 dokumen untuk tipe Eksternal (setelah hapus & tambah dokumen)
-        if ($request->input('tipe') === 'Eksternal') {
-            $finalCount = $permit->documents()->count();
-            if ($finalCount === 0) {
-                return back()->withErrors(['tipe' => 'Minimal upload 1 dokumen pendukung untuk permit eksternal.']);
-            }
-        }
 
         $message = $status === 'Draft'
             ? 'Perubahan permit berhasil disimpan sebagai Draft.'

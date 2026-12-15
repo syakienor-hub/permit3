@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 class ContractorSeeder extends Seeder
 {
     private const DOC_LABELS = [
-        'jsa' => 'Job Safety Analysis (JSA)',
+        'jsa' => 'HIRA',
         'sertifikat_personil' => 'Sertifikat Keahlian Personil',
         'sertifikat_peralatan' => 'Sertifikat Peralatan',
         'msds' => 'MSDS Bahan B3',

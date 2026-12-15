@@ -33,7 +33,7 @@
         ];
 
         $docLabels = [
-            'jsa' => 'Job Safety Analysis (JSA)',
+            'jsa' => 'HIRA',
             'sertifikat_personil' => 'Sertifikat Keahlian Personil',
             'sertifikat_peralatan' => 'Sertifikat Peralatan',
             'msds' => 'MSDS Bahan B3',

@@ -190,8 +190,8 @@ $hsePlans = $query
             'deskripsi_pekerjaan' => 'required|string|max:2000',
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
-            'jam_mulai' => 'required|date_format:H:i',
-            'jam_selesai' => 'required|date_format:H:i',
+            'jam_mulai' => ['required', 'regex:/^([01][0-9]|2[0-3]):[0-5][0-9]$/'],
+            'jam_selesai' => ['required', 'regex:/^([01][0-9]|2[0-3]):[0-5][0-9]$/'],
             'personil' => 'required|array|min:1',
             'personil.*.nama' => 'required|string|max:255',
             'personil.*.tugas' => 'required|string|max:255',
@@ -272,7 +272,7 @@ $resetApproval = (
             $this->invalidateGeneratedDocuments($hsePlan);
         }
 
-        $this->uploadDocuments($request, $hsePlan, 'jsa_file', 'jsa', 'Job Safety Analysis');
+        $this->uploadDocuments($request, $hsePlan, 'jsa_file', 'jsa', 'HIRA');
         $this->uploadDocuments($request, $hsePlan, 'sertifikat_personil', 'sertifikat_personil');
         $this->uploadDocuments($request, $hsePlan, 'sertifikat_peralatan', 'sertifikat_peralatan');
         $this->uploadDocuments($request, $hsePlan, 'msds_file', 'msds', 'MSDS Bahan B3');

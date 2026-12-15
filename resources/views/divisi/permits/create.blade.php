@@ -114,7 +114,7 @@
             <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="px-4 md:px-6 py-4 border-b border-gray-100">
                     <h3 class="text-base font-semibold text-gray-800 mt-0.5">Dokumen Pendukung</h3>
-                    <p class="text-sm text-gray-400 mt-0.5">Opsional untuk permit Internal, wajib untuk Eksternal (max 10MB per file)</p>
+                    <p class="text-sm text-gray-400 mt-0.5">Opsional untuk semua tipe permit (max 10MB per file)</p>
                 </div>
                 <div class="px-4 md:px-6 py-5">
                     <div id="documents-list" class="space-y-4"></div>
@@ -123,7 +123,6 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         Tambah Dokumen
                     </button>
-                    <p id="doc-required-warning" class="text-sm text-red-500 mt-3 hidden">Minimal upload 1 dokumen pendukung.</p>
                 </div>
             </div>
         </div>
@@ -182,8 +181,8 @@
                         <input type="text" name="lokasi" class="form-input" placeholder="Contoh: Gudang B, Area Produksi" required>
                     </div>
                     <div>
-                        <label class="form-label">Perusahaan <span class="text-red-500">*</span></label>
-                        <input type="text" name="kontraktor" class="form-input" placeholder="Nama perusahaan kontraktor" required>
+                        <label class="form-label">Divisi / Perusahaan / Kontraktor <span class="text-red-500">*</span></label>
+                        <input type="text" name="kontraktor" class="form-input" placeholder="Divisi atau nama perusahaan kontraktor" required>
                     </div>
                     <div>
                         <label class="form-label">Manager / Penanggung Jawab <span class="text-red-500">*</span></label>
@@ -619,14 +618,6 @@
                     return;
                 }
 
-                // Validate document count for Eksternal when leaving step 4
-                if (currentStep === 4 && selectedTipe === 'Eksternal') {
-                    const docs = document.querySelectorAll('.doc-entry');
-                    if (docs.length === 0) {
-                        document.getElementById('doc-required-warning').classList.remove('hidden');
-                        return;
-                    }
-                }
             }
 
             // Hide current
@@ -747,16 +738,11 @@
             `;
             list.insertAdjacentHTML('beforeend', html);
             docCount++;
-            document.getElementById('doc-required-warning').classList.add('hidden');
         }
 
         function removeDocument(idx) {
             const el = document.getElementById('doc-' + idx);
             if (el) el.remove();
-            const docs = document.querySelectorAll('.doc-entry');
-            if (docs.length === 0) {
-                document.getElementById('doc-required-warning').classList.remove('hidden');
-            }
         }
 
         // ===== TANDA TANGAN DIGITAL (CANVAS) =====

@@ -90,13 +90,16 @@ class HsePlanTest extends TestCase
             ->assertSee($hsePlan->no_hse_plan);
     }
 
-    public function test_msds_is_required_when_using_b3_material(): void
+    public function test_msds_can_be_uploaded_later_when_using_b3_material(): void
     {
+        Storage::fake('local');
+
         $payload = $this->validPayload();
         $payload['bahan_b3'] = '1';
 
         $this->post('/ajukan-hse-plan', $payload)
-            ->assertSessionHasErrors('msds_file');
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
     }
 
     public function test_public_can_check_status_with_permit_number_and_phone(): void
@@ -476,7 +479,7 @@ class HsePlanTest extends TestCase
         $jsa = HsePlanDocument::where('hse_plan_id', $hsePlan->id)->where('jenis', 'jsa')->firstOrFail();
         $sertifikat = HsePlanDocument::where('hse_plan_id', $hsePlan->id)->where('jenis', 'sertifikat_personil')->firstOrFail();
 
-        $this->assertSame('Job Safety Analysis', $jsa->nama_dokumen);
+        $this->assertSame('HIRA', $jsa->nama_dokumen);
         $this->assertSame('sertifikat-baru.pdf', $sertifikat->nama_dokumen);
         Storage::disk('local')->assertExists($jsa->file_path);
         Storage::disk('local')->assertExists($sertifikat->file_path);

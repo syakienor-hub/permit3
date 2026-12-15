@@ -33,7 +33,18 @@
             </div>
         </div>
 
-        <p class="text-sm text-gray-500 mt-4">Simpan nomor HSE Plan ini. Status dapat dicek kapan saja menggunakan nomor HSE Plan dan nomor telepon yang Anda isi.</p>
+        <div class="mt-4 rounded-xl border border-gray-100 bg-gray-50/60 px-4 py-4 text-left">
+            <p class="text-xs text-gray-400">No. Telepon PIC</p>
+            <p class="text-base font-bold text-gray-800">{{ $hsePlan->telepon ?: '—' }}</p>
+            <p class="text-xs font-semibold text-gray-500 mt-3">Cara pengecekan status HSE Plan:</p>
+            <ol class="text-sm text-gray-600 list-decimal list-inside mt-1 space-y-0.5">
+                <li>Buka halaman <a href="{{ $statusUrl }}" class="font-semibold text-inka-navy hover:underline">Cek Status HSE Plan</a>.</li>
+                <li>Masukkan nomor HSE Plan <span class="font-semibold text-gray-800">{{ $hsePlan->no_hse_plan }}</span>.</li>
+                <li>Masukkan nomor telepon PIC di atas, lalu kirim.</li>
+            </ol>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-4">Simpan nomor HSE Plan ini. Status dapat dicek kapan saja menggunakan nomor HSE Plan dan nomor telepon di atas.</p>
 
         <div class="flex flex-col sm:flex-row gap-2.5 mt-6">
             <a href="{{ $statusUrl }}" class="flex-1 px-5 py-2.5 rounded-xl bg-inka-navy text-white text-sm font-semibold hover:opacity-90 transition-opacity">Cek Status HSE Plan</a>

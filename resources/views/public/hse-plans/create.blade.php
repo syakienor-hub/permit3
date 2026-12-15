@@ -60,7 +60,7 @@
             [
                 'field' => 'bahan_b3',
                 'label' => 'Apakah pekerjaan menggunakan bahan-bahan B3?',
-                'note' => 'Jika Ya, wajib melampirkan MSDS.',
+                'note' => 'Dokumen MSDS dapat dilampirkan menyusul.',
                 'file' => 'msds_file',
                 'file_id' => 'msds-field',
                 'file_label' => 'MSDS Bahan B3',
@@ -68,7 +68,7 @@
             [
                 'field' => 'limbah_b3',
                 'label' => 'Apakah pekerjaan menghasilkan limbah B3?',
-                'note' => 'Jika Ya, wajib melampirkan rencana pengelolaan limbah B3.',
+                'note' => 'Rencana pengelolaan limbah B3 dapat dilampirkan menyusul.',
                 'file' => 'limbah_b3_file',
                 'file_id' => 'limbah-field',
                 'file_label' => 'Rencana Pengelolaan Limbah B3',
@@ -76,7 +76,7 @@
             [
                 'field' => 'prosedur_kerja',
                 'label' => 'Memiliki prosedur / instruksi kerja yang terkait?',
-                'note' => 'Jika Ya, wajib melampirkan prosedur / instruksi kerja.',
+                'note' => 'Prosedur / instruksi kerja dapat dilampirkan menyusul.',
                 'file' => 'prosedur_kerja_file',
                 'file_id' => 'prosedur-field',
                 'file_label' => 'Prosedur / Instruksi Kerja',
@@ -84,7 +84,7 @@
             [
                 'field' => 'rencana_inspeksi',
                 'label' => 'Memiliki rencana pemantauan / inspeksi selama proses pekerjaan berlangsung?',
-                'note' => 'Jika Ya, wajib melampirkan rencana pemantauan / inspeksi.',
+                'note' => 'Rencana pemantauan / inspeksi dapat dilampirkan menyusul.',
                 'file' => 'inspeksi_file',
                 'file_id' => 'inspeksi-field',
                 'file_label' => 'Rencana Pemantauan / Inspeksi',
@@ -100,7 +100,7 @@
             [
                 'field' => 'struktur_organisasi',
                 'label' => 'Memiliki struktur organisasi proyek?',
-                'note' => 'Jika Ya, wajib melampirkan struktur organisasi proyek.',
+                'note' => 'Struktur organisasi proyek dapat dilampirkan menyusul.',
                 'file' => 'struktur_file',
                 'file_id' => 'struktur-field',
                 'file_label' => 'Struktur Organisasi Proyek',
@@ -189,12 +189,12 @@
                                 <input type="date" name="tanggal_selesai" class="form-input" value="{{ old('tanggal_selesai', $prefill?->tanggal_selesai?->format('Y-m-d')) }}" required>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai <span class="text-red-500">*</span></label>
-                                <input type="time" name="jam_mulai" class="form-input" value="{{ old('jam_mulai') }}" required>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai (24 jam) <span class="text-red-500">*</span></label>
+                                <input type="text" name="jam_mulai" class="form-input jam-24" value="{{ old('jam_mulai') }}" placeholder="Contoh: 08:00" inputmode="numeric" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai <span class="text-red-500">*</span></label>
-                                <input type="time" name="jam_selesai" class="form-input" value="{{ old('jam_selesai') }}" required>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai (24 jam) <span class="text-red-500">*</span></label>
+                                <input type="text" name="jam_selesai" class="form-input jam-24" value="{{ old('jam_selesai') }}" placeholder="Contoh: 17:00" inputmode="numeric" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required>
                             </div>
                         </div>
                     </div>
@@ -310,13 +310,13 @@
             {{-- DOKUMEN & PERNYATAAN --}}
             <section class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="px-4 md:px-6 py-4 border-b border-gray-100">
-                    <h2 class="text-base font-semibold text-gray-800">9. Job Safety Analysis &amp; Dokumen Pendukung</h2>
-                    <p class="text-sm text-gray-400 mt-0.5">Opsional. Format PDF, DOC, XLS, atau gambar. Maksimal 10MB per file. Jika pertanyaan di bawah dijawab Ya, dokumen terkait wajib dilampirkan.</p>
+                    <h2 class="text-base font-semibold text-gray-800">9. Dokumen HIRA &amp; Dokumen Pendukung</h2>
+                    <p class="text-sm text-gray-400 mt-0.5">Opsional. Format PDF, DOC, XLS, atau gambar. Maksimal 10MB per file. Dokumen dapat dilampirkan menyusul.</p>
                 </div>
                 <div class="px-4 md:px-6 py-5 space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="form-label">Job Safety Analysis / JSA</label>
+                            <label class="form-label">Dokumen HIRA</label>
                             <input type="file" name="jsa_file" class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
                         </div>
                         <div>
@@ -356,7 +356,7 @@
                                 @if($item['file'])
                                     <div id="{{ $item['file_id'] }}" class="{{ $isYes ? '' : 'hidden' }} mt-2">
                                         <label class="block text-xs font-semibold text-gray-500 mb-1">{{ $item['file_label'] }}</label>
-                                        <input type="file" name="{{ $item['file'] }}" class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" @if($isYes) required @endif>
+                                        <input type="file" name="{{ $item['file'] }}" class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
                                     </div>
                                 @endif
                             </div>
@@ -495,8 +495,6 @@
             const element = document.getElementById(id);
             if (!element) return;
             element.classList.toggle('hidden', !show);
-            const input = element.querySelector('input[type="file"]');
-            if (input) input.required = show;
         }
 
         (function () {
@@ -662,6 +660,29 @@
                         if (typeof firstInvalid.focus === 'function') firstInvalid.focus({ preventScroll: true });
                     }
                 }
+            });
+        })();
+
+        (function () {
+            document.querySelectorAll('input.jam-24').forEach(function (input) {
+                function normalize() {
+                    let digits = input.value.replace(/\D/g, '');
+                    if (digits.length === 3) digits = '0' + digits;
+                    if (digits.length >= 4) {
+                        const h = Math.min(parseInt(digits.slice(0, 2), 10), 23);
+                        const m = Math.min(parseInt(digits.slice(2, 4), 10), 59);
+                        input.value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+                    }
+                }
+
+                input.addEventListener('input', function () {
+                    const digits = input.value.replace(/\D/g, '').slice(0, 4);
+                    input.value = digits.length >= 3
+                        ? digits.slice(0, 2) + ':' + digits.slice(2)
+                        : digits;
+                });
+                input.addEventListener('blur', normalize);
+                if (input.value.trim() !== '') normalize();
             });
         })();
     </script>

@@ -19,7 +19,9 @@ class HistoryController extends Controller
             default => 'Admin'
         };
 
-        $query = Permit::with(['user', 'classifications'])->visibleTo(Auth::user());
+        $query = Permit::with(['user', 'classifications'])
+            ->visibleTo(Auth::user())
+            ->whereNotIn('status', ['Draft', 'Revision']);
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);

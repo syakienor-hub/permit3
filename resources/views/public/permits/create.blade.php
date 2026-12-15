@@ -144,7 +144,7 @@
                         <button type="button" onclick="selectTipe('Eksternal')" id="btn-eksternal"
                             class="tipe-btn p-6 rounded-2xl border-2 border-gray-200 hover:border-inka-navy text-left transition-all">
                             <p class="text-lg font-bold text-gray-800">Eksternal</p>
-                            <p class="text-sm text-gray-400 mt-1">Pekerjaan oleh kontraktor eksternal (wajib upload dokumen)</p>
+                            <p class="text-sm text-gray-400 mt-1">Pekerjaan oleh kontraktor eksternal (dokumen pendukung opsional)</p>
                         </button>
                     </div>
                     <input type="hidden" name="tipe" id="tipe-input" value="Internal">
@@ -157,7 +157,7 @@
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
                     <div class="px-4 md:px-6 py-4 border-b border-gray-100">
                         <h3 class="text-base font-semibold text-gray-800 mt-0.5">Dokumen Pendukung</h3>
-                        <p class="text-sm text-gray-400 mt-0.5">Opsional untuk permit Internal, wajib untuk Eksternal (max 10MB per file)</p>
+                        <p class="text-sm text-gray-400 mt-0.5">Opsional untuk semua tipe permit (max 10MB per file)</p>
                     </div>
                     <div class="px-4 md:px-6 py-5">
                         <div id="documents-list" class="space-y-4"></div>
@@ -165,7 +165,7 @@
                             class="mt-4 inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-inka-navy border border-inka-navy rounded-xl hover:bg-inka-navy/5 transition-colors">
                             + Tambah Dokumen
                         </button>
-                        <p id="doc-required-warning" class="text-sm text-red-500 mt-3 hidden">Minimal upload 1 dokumen pendukung.</p>
+
                     </div>
                 </div>
             </div>
@@ -209,8 +209,8 @@
                     </div>
                     <div class="px-4 md:px-6 py-5 grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div class="md:col-span-2">
-                            <label class="form-label">Divisi / Unit Pengaju <span class="text-red-500">*</span></label>
-                            <input type="text" name="divisi_pengaju" class="form-input" value="{{ old('divisi_pengaju') }}" placeholder="Contoh: Divisi Teknik, Divisi Produksi, HSE" required>
+                            <label class="form-label">Divisi / Perusahaan / Kontraktor Pengaju <span class="text-red-500">*</span></label>
+                            <input type="text" name="divisi_pengaju" class="form-input" value="{{ old('divisi_pengaju', old('kontraktor')) }}" placeholder="Contoh: Divisi Teknik, atau PT Nama Kontraktor" required>
                         </div>
                         <div class="md:col-span-2">
                             <label class="form-label">Pekerjaan <span class="text-red-500">*</span></label>
@@ -219,10 +219,6 @@
                         <div>
                             <label class="form-label">Lokasi <span class="text-red-500">*</span></label>
                             <input type="text" name="lokasi" class="form-input" value="{{ old('lokasi') }}" placeholder="Contoh: Gudang B, Area Produksi" required>
-                        </div>
-                        <div>
-                            <label class="form-label">Perusahaan / Kontraktor <span class="text-red-500">*</span></label>
-                            <input type="text" name="kontraktor" class="form-input" value="{{ old('kontraktor') }}" placeholder="Nama perusahaan kontraktor" required>
                         </div>
                         <div>
                             <label class="form-label">Penanggung Jawab Lapangan <span class="text-red-500">*</span></label>
@@ -567,12 +563,6 @@
                     return;
                 }
 
-                if (currentStep === 4 && selectedTipe === 'Eksternal') {
-                    if (document.querySelectorAll('.doc-entry').length === 0) {
-                        document.getElementById('doc-required-warning').classList.remove('hidden');
-                        return;
-                    }
-                }
             }
 
             document.getElementById('step-' + currentStep).classList.add('hidden');
@@ -608,16 +598,14 @@
             const divisi = fd.get('divisi_pengaju') || '—';
             const namaP = fd.get('nama_pekerjaan') || '—';
             const lokasi = fd.get('lokasi') || '—';
-            const kontra = fd.get('kontraktor') || '—';
             const pic = fd.get('penanggung_jawab') || '—';
             const telp = fd.get('telepon') || '—';
             const tgl1 = fd.get('tanggal_mulai') || '—';
             const tgl2 = fd.get('tanggal_selesai') || '—';
             html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-base">'
-                + '<div><p class="text-sm text-gray-400">Divisi Pengaju</p><p class="font-medium text-gray-800">' + divisi + '</p></div>'
+                + '<div><p class="text-sm text-gray-400">Divisi / Perusahaan / Kontraktor</p><p class="font-medium text-gray-800">' + divisi + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Nama Pekerjaan</p><p class="font-medium text-gray-800">' + namaP + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Lokasi</p><p class="font-medium text-gray-800">' + lokasi + '</p></div>'
-                + '<div><p class="text-sm text-gray-400">Kontraktor</p><p class="font-medium text-gray-800">' + kontra + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Penanggung Jawab</p><p class="font-medium text-gray-800">' + pic + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">No. Telepon PIC</p><p class="font-medium text-gray-800">' + telp + '</p></div>'
                 + '<div><p class="text-sm text-gray-400">Tanggal</p><p class="font-medium text-gray-800">' + tgl1 + ' s/d ' + tgl2 + '</p></div>'
@@ -641,7 +629,6 @@
                 + '<input type="file" name="dokumen[' + idx + '][file]" class="form-input" required>'
                 + '<p class="text-xs text-gray-400 mt-1">Maks 10MB. PDF, gambar, Office.</p></div></div>');
             docCount++;
-            document.getElementById('doc-required-warning').classList.add('hidden');
         }
         function removeDocument(idx) {
             const el = document.getElementById('doc-' + idx);

@@ -112,12 +112,12 @@
                             <input type="date" name="tanggal_selesai" class="form-input" value="{{ old('tanggal_selesai', $hsePlan->tanggal_selesai?->format('Y-m-d')) }}" required>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai</label>
-                            <input type="time" name="jam_mulai" class="form-input" value="{{ old('jam_mulai', $hsePlan->jam_mulai) }}" required>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai (24 jam)</label>
+                            <input type="text" name="jam_mulai" class="form-input jam-24" value="{{ old('jam_mulai', $hsePlan->jam_mulai) }}" placeholder="Contoh: 08:00" inputmode="numeric" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai</label>
-                            <input type="time" name="jam_selesai" class="form-input" value="{{ old('jam_selesai', $hsePlan->jam_selesai) }}" required>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai (24 jam)</label>
+                            <input type="text" name="jam_selesai" class="form-input jam-24" value="{{ old('jam_selesai', $hsePlan->jam_selesai) }}" placeholder="Contoh: 17:00" inputmode="numeric" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required>
                         </div>
                     </div>
                 </div>
@@ -254,7 +254,7 @@
                     <p class="text-xs text-gray-400 mt-0.5">Opsional. PDF, DOC, XLS, atau gambar. Maksimal 10MB per file.</p>
                     <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="form-label">Job Safety Analysis / JSA</label>
+                            <label class="form-label">Dokumen HIRA</label>
                             <input type="file" name="jsa_file" class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
                         </div>
                         <div>
@@ -424,5 +424,28 @@
             if (rows.length <= 1) return;
             button.closest('.' + className).remove();
         }
+
+        (function () {
+            document.querySelectorAll('input.jam-24').forEach(function (input) {
+                function normalize() {
+                    let digits = input.value.replace(/\D/g, '');
+                    if (digits.length === 3) digits = '0' + digits;
+                    if (digits.length >= 4) {
+                        const h = Math.min(parseInt(digits.slice(0, 2), 10), 23);
+                        const m = Math.min(parseInt(digits.slice(2, 4), 10), 59);
+                        input.value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+                    }
+                }
+
+                input.addEventListener('input', function () {
+                    const digits = input.value.replace(/\D/g, '').slice(0, 4);
+                    input.value = digits.length >= 3
+                        ? digits.slice(0, 2) + ':' + digits.slice(2)
+                        : digits;
+                });
+                input.addEventListener('blur', normalize);
+                if (input.value.trim() !== '') normalize();
+            });
+        })();
     </script>
 </x-app-layout>

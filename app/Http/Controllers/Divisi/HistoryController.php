@@ -15,6 +15,7 @@ class HistoryController extends Controller
 
         $query = Permit::with('classifications')
                         ->where('user_id', $userId)
+                        ->whereNotIn('status', ['Draft', 'Revision'])
                         ->orderByDesc('created_at');
 
         // Filter by status

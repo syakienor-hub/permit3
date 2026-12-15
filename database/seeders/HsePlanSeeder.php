@@ -207,7 +207,7 @@ class HsePlanSeeder extends Seeder
                 'submitted_at' => Carbon::now()->subDay(),
                 'reviewed_by' => $manager->id,
                 'reviewed_at' => Carbon::now()->subHours(4),
-                'rejection_reason' => 'JSA belum mencantumkan prosedur LOTO dan batas area kerja. Mohon lengkapi sebelum diajukan kembali.',
+                'rejection_reason' => 'HIRA belum mencantumkan prosedur LOTO dan batas area kerja. Mohon lengkapi sebelum diajukan kembali.',
                 'manager_signature' => null,
                 'documents' => ['jsa', 'sertifikat_personil', 'sertifikat_peralatan', 'inspeksi'],
             ],
@@ -263,7 +263,7 @@ class HsePlanSeeder extends Seeder
     private function seedDocuments(HsePlan $hsePlan, array $types): void
     {
         $labels = [
-            'jsa' => 'Job Safety Analysis (JSA)',
+            'jsa' => 'HIRA',
             'sertifikat_personil' => 'Sertifikat Keahlian Personil',
             'sertifikat_peralatan' => 'Sertifikat Peralatan',
             'msds' => 'MSDS Bahan B3',

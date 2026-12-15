@@ -28,7 +28,7 @@ class PermitController extends Controller
             'tipe'             => 'required|in:Internal,Eksternal',
             'site'             => 'required|in:Madiun,Banyuwangi',
             'nama_pekerjaan'   => 'required|string|max:255',
-            'kontraktor'       => 'required|string|max:255',
+            'kontraktor'       => 'nullable|string|max:255',
             'lokasi'           => 'required|string|max:255',
             'penanggung_jawab' => 'nullable|string|max:255',
             'telepon'          => 'nullable|string|max:50',
@@ -37,14 +37,8 @@ class PermitController extends Controller
             'tanda_tangan'     => 'nullable|string',
         ]);
 
-        if ($request->input('tipe') === 'Eksternal') {
-            $request->validate([
-                'dokumen'             => 'required|array|min:1',
-                'dokumen.*.nama'      => 'required|string|max:255',
-                'dokumen.*.deskripsi' => 'required|string|max:500',
-                'dokumen.*.file'      => 'required|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,gif',
-            ]);
-        } elseif ($request->has('dokumen')) {
+        // Dokumen pendukung bersifat opsional untuk Internal maupun Eksternal.
+        if ($request->has('dokumen')) {
             $request->validate([
                 'dokumen'             => 'array',
                 'dokumen.*.nama'      => 'required|string|max:255',
@@ -64,7 +58,7 @@ class PermitController extends Controller
                 'tipe'                  => $request->input('tipe', 'Internal'),
                 'site'                  => $site,
                 'nama_pekerjaan'        => $request->nama_pekerjaan,
-                'kontraktor'            => $request->kontraktor,
+                'kontraktor'            => $request->input('kontraktor') ?: $request->divisi_pengaju,
                 'lokasi'                => $request->lokasi,
                 'penanggung_jawab'      => $request->penanggung_jawab,
                 'telepon'               => $request->telepon,

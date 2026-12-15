@@ -169,7 +169,7 @@
                             value="{{ old('lokasi', $permit->lokasi) }}" required>
                     </div>
                     <div>
-                        <label class="form-label">Perusahaan <span class="text-red-500">*</span></label>
+                        <label class="form-label">Divisi / Perusahaan / Kontraktor <span class="text-red-500">*</span></label>
                         <input type="text" name="kontraktor" class="form-input @error('kontraktor') error @enderror"
                             value="{{ old('kontraktor', $permit->kontraktor) }}" required>
                     </div>

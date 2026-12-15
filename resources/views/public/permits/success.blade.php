@@ -51,7 +51,18 @@
                 status <span class="font-semibold text-orange-600">{{ $permit->status }}</span>.
             </p>
 
-            <p class="text-xs text-gray-400 mt-3">Simpan tautan halaman ini agar Anda dapat membuka detail permit. Anda juga dapat memeriksa status kapan saja di <a href="/cek-permit" class="font-semibold text-inka-navy hover:underline">Cek Status Permit</a> menggunakan nomor permit dan nomor telepon yang Anda isi.</p>
+            <div class="mt-4 rounded-xl border border-gray-100 bg-gray-50/60 px-4 py-4 text-left">
+                <p class="text-xs text-gray-400">No. Telepon PIC</p>
+                <p class="text-base font-bold text-gray-800">{{ $permit->telepon ?: '—' }}</p>
+                <p class="text-xs font-semibold text-gray-500 mt-3">Cara pengecekan status permit:</p>
+                <ol class="text-sm text-gray-600 list-decimal list-inside mt-1 space-y-0.5">
+                    <li>Buka halaman <a href="/cek-permit" class="font-semibold text-inka-navy hover:underline">Cek Status Permit</a>.</li>
+                    <li>Masukkan nomor permit <span class="font-semibold text-gray-800">{{ $permit->no_permit }}</span>.</li>
+                    <li>Masukkan nomor telepon PIC di atas, lalu kirim.</li>
+                </ol>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-3">Simpan tautan halaman ini agar Anda dapat membuka detail permit kapan saja.</p>
         @endif
 
         <div class="mt-6 flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center">

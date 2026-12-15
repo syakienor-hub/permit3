@@ -219,7 +219,7 @@
             </table>
             <p class="note">*Wajib melampirkan sertifikat peralatan yang dipersyaratkan dalam peraturan.</p>
 
-            <p class="section-title-bold">9. Wajib melampirkan analisa keselamatan pekerjaan (Job Safety Analysis)</p>
+            <p class="section-title-bold">9. Wajib melampirkan HIRA (Hazard Identification and Risk Assessment)</p>
 
             <p class="section-title">10. Apakah pekerjaan menggunakan bahan-bahan B3?</p>
             <table class="answer-table">
