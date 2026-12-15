@@ -170,7 +170,7 @@
                     </div>
 
                     <div>
-                        <p class="text-gray-400">Telepon</p>
+                        <p class="text-gray-400">No. Telepon PIC</p>
                         <p class="font-semibold text-gray-700">
                             {{ $hsePlan->telepon }}
                         </p>

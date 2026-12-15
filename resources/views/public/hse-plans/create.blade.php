@@ -235,7 +235,7 @@
                         <input type="text" name="divisi_pengaju" class="form-input" value="{{ old('divisi_pengaju') }}" placeholder="Contoh: Divisi Teknik" required>
                     </div>
                     <div>
-                        <label class="form-label">Nomor Telepon <span class="text-red-500">*</span></label>
+                        <label class="form-label">No. Telepon PIC <span class="text-red-500">*</span></label>
                         <input type="text" name="telepon" class="form-input" value="{{ old('telepon', $prefill?->telepon) }}" placeholder="Nomor untuk cek status" required>
                     </div>
                 </div>
