@@ -380,7 +380,7 @@
     </table>
 
     <!-- Footer Notes -->
-     <div style="margin-top: 5px; font-weight: bold;">Form K3LH : IV-01.012 Rev. A</div>
+     <div style="margin-top: 5px; font-weight: bold;">Form K3LH : IV-01.012 Rev. B</div>
 
 </body>
 </html>
