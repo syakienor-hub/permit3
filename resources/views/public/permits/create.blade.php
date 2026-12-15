@@ -216,7 +216,7 @@
                             <label class="form-label">Pekerjaan <span class="text-red-500">*</span></label>
                             <input type="text" name="nama_pekerjaan" class="form-input" value="{{ old('nama_pekerjaan') }}" placeholder="Contoh: Perbaikan Atap Gudang B" required>
                         </div>
-                        <div>
+                        <div class="md:col-span-2">
                             <label class="form-label">Lokasi <span class="text-red-500">*</span></label>
                             <input type="text" name="lokasi" class="form-input" value="{{ old('lokasi') }}" placeholder="Contoh: Gudang B, Area Produksi" required>
                         </div>
@@ -228,13 +228,15 @@
                             <label class="form-label">No. Telepon PIC <span class="text-red-500">*</span></label>
                             <input type="text" name="telepon" class="form-input" value="{{ old('telepon') }}" placeholder="08xxxxxxxxxx">
                         </div>
-                        <div>
-                            <label class="form-label">Tanggal Mulai <span class="text-red-500">*</span></label>
-                            <input type="date" name="tanggal_mulai" class="form-input" value="{{ old('tanggal_mulai') }}" required>
-                        </div>
-                        <div>
-                            <label class="form-label">Tanggal Selesai <span class="text-red-500">*</span></label>
-                            <input type="date" name="tanggal_selesai" class="form-input" value="{{ old('tanggal_selesai') }}" required>
+                        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="form-label">Tanggal Mulai <span class="text-red-500">*</span></label>
+                                <input type="date" name="tanggal_mulai" class="form-input" value="{{ old('tanggal_mulai') }}" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Tanggal Selesai <span class="text-red-500">*</span></label>
+                                <input type="date" name="tanggal_selesai" class="form-input" value="{{ old('tanggal_selesai') }}" required>
+                            </div>
                         </div>
                     </div>
 
