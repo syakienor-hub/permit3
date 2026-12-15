@@ -113,11 +113,11 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai (24 jam)</label>
-                            <x-time-select name="jam_mulai" :value="old('jam_mulai', $hsePlan->jam_mulai)" required />
+                            <input type="time" name="jam_mulai" class="form-input" value="{{ old('jam_mulai', $hsePlan->jam_mulai) }}" step="60" required>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai (24 jam)</label>
-                            <x-time-select name="jam_selesai" :value="old('jam_selesai', $hsePlan->jam_selesai)" required />
+                            <input type="time" name="jam_selesai" class="form-input" value="{{ old('jam_selesai', $hsePlan->jam_selesai) }}" step="60" required>
                         </div>
                     </div>
                 </div>
