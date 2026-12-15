@@ -190,11 +190,11 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-500 mb-1">b. Jam Mulai (24 jam) <span class="text-red-500">*</span></label>
-                                <input type="time" name="jam_mulai" class="form-input" value="{{ old('jam_mulai') }}" step="60" required>
+                                <x-time-picker name="jam_mulai" required />
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-500 mb-1">Jam Selesai (24 jam) <span class="text-red-500">*</span></label>
-                                <input type="time" name="jam_selesai" class="form-input" value="{{ old('jam_selesai') }}" step="60" required>
+                                <x-time-picker name="jam_selesai" required />
                             </div>
                         </div>
                     </div>
