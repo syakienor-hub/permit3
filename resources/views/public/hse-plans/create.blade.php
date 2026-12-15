@@ -337,7 +337,7 @@
                                 $number = 10 + $loop->index;
                             @endphp
                             <div>
-                                <p class="text-sm font-semibold text-gray-700">{{ $number }}. {{ $item['label'] }} <span class="text-red-500">*</span></p>
+                                <p class="text-sm font-semibold text-gray-700">{{ $number }}. {{ $item['label'] }}</p>
                                 <div class="mt-2 flex items-center gap-5">
                                     <label class="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
                                         <input type="radio" name="{{ $item['field'] }}" value="1" @checked($hasAnswer && $isYes) @if($item['file']) onchange="toggleFile('{{ $item['file_id'] }}', true)" @endif required
