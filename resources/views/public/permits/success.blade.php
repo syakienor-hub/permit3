@@ -57,7 +57,7 @@
                 <p class="text-xs font-semibold text-gray-500 mt-3">Cara pengecekan status permit:</p>
                 <ol class="text-sm text-gray-600 list-decimal list-inside mt-1 space-y-0.5">
                     <li>Buka halaman <a href="/cek-permit" class="font-semibold text-inka-navy hover:underline">Cek Status Permit</a>.</li>
-                    <li>Masukkan nomor permit <span class="font-semibold text-gray-800">{{ $permit->no_permit }}</span>.</li>
+                    <li>Masukkan tanggal mulai pekerjaan <span class="font-semibold text-gray-800">{{ $permit->tanggal_mulai?->format('d/m/Y') ?? '—' }}</span>.</li>
                     <li>Masukkan nomor telepon PIC di atas, lalu kirim.</li>
                 </ol>
             </div>

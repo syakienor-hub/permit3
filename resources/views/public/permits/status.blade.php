@@ -17,7 +17,7 @@
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm max-w-2xl w-full p-6 sm:p-8">
         <div class="mb-5">
             <h1 class="text-xl sm:text-2xl font-extrabold text-gray-800">Cek Status Permit</h1>
-            <p class="text-sm text-gray-500 mt-1">Masukkan nomor permit dan nomor telepon yang Anda isi saat mengajukan.</p>
+            <p class="text-sm text-gray-500 mt-1">Masukkan tanggal mulai pekerjaan dan nomor telepon PIC yang Anda isi saat mengajukan.</p>
         </div>
 
         @if($errors->any())
@@ -33,18 +33,17 @@
         <form method="POST" action="/cek-permit" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Permit <span class="text-red-500">*</span></label>
-                <input type="text" name="no_permit" required maxlength="50"
-                    value="{{ old('no_permit', $permit->no_permit ?? '') }}"
-                    placeholder="Contoh: WP/001/INKA-MDN/2026"
-                    class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm font-mono uppercase">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal Mulai Pekerjaan <span class="text-red-500">*</span></label>
+                <input type="date" name="tanggal_mulai" required
+                    value="{{ old('tanggal_mulai', isset($permit) ? $permit->tanggal_mulai?->format('Y-m-d') : '') }}"
+                    class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm">
             </div>
 
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Telepon <span class="text-red-500">*</span></label>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Telepon PIC <span class="text-red-500">*</span></label>
                 <input type="text" name="telepon" required maxlength="50"
                     value="{{ old('telepon') }}"
-                    placeholder="Nomor yang dipakai saat mengajukan permit"
+                    placeholder="Nomor telepon PIC yang dipakai saat mengajukan permit"
                     class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm">
             </div>
 

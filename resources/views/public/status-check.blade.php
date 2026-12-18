@@ -20,7 +20,7 @@
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm max-w-2xl w-full p-6 sm:p-8" x-data="{ tab: '{{ $jenis }}' }">
         <div class="mb-5">
             <h1 class="text-xl sm:text-2xl font-extrabold text-gray-800">Cek Status Pengajuan</h1>
-            <p class="text-sm text-gray-500 mt-1">Pilih jenis pengajuan, lalu masukkan nomor dan nomor telepon yang Anda isi saat mengajukan.</p>
+            <p class="text-sm text-gray-500 mt-1">Pilih jenis pengajuan, lalu masukkan tanggal mulai pekerjaan dan nomor telepon PIC yang Anda isi saat mengajukan.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 mb-5" role="tablist">
@@ -48,17 +48,16 @@
                 @csrf
                 <input type="hidden" name="jenis" value="permit">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Permit <span class="text-red-500">*</span></label>
-                    <input type="text" name="no_permit" required maxlength="100"
-                        value="{{ old('no_permit', $jenis === 'permit' && isset($permit) ? $permit->no_permit : '') }}"
-                        placeholder="Contoh: WP/001/INKA-MDN/2026"
-                        class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm font-mono uppercase">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal Mulai Pekerjaan <span class="text-red-500">*</span></label>
+                    <input type="date" name="tanggal_mulai" required
+                        value="{{ old('tanggal_mulai', $jenis === 'permit' && isset($permit) ? $permit->tanggal_mulai?->format('Y-m-d') : '') }}"
+                        class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Telepon <span class="text-red-500">*</span></label>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Telepon PIC <span class="text-red-500">*</span></label>
                     <input type="text" name="telepon" required maxlength="50"
                         value="{{ old('telepon', $jenis === 'permit' && isset($permit) ? $permit->telepon : '') }}"
-                        placeholder="Nomor yang dipakai saat mengajukan"
+                        placeholder="Nomor telepon PIC yang dipakai saat mengajukan"
                         class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm">
                 </div>
                 <button type="submit" class="w-full px-5 py-2.5 rounded-xl bg-inka-navy text-white text-sm font-semibold hover:opacity-90 transition-opacity">
@@ -83,17 +82,16 @@
                 @csrf
                 <input type="hidden" name="jenis" value="hse-plan">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor HSE Plan <span class="text-red-500">*</span></label>
-                    <input type="text" name="no_hse_plan" required maxlength="100"
-                        value="{{ old('no_hse_plan', $jenis === 'hse-plan' && isset($hsePlan) ? $hsePlan->no_hse_plan : '') }}"
-                        placeholder="Contoh: 001/HSEPLAN/HSE/2026"
-                        class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm font-mono uppercase">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal Mulai Pekerjaan <span class="text-red-500">*</span></label>
+                    <input type="date" name="tanggal_mulai" required
+                        value="{{ old('tanggal_mulai', $jenis === 'hse-plan' && isset($hsePlan) ? $hsePlan->tanggal_mulai?->format('Y-m-d') : '') }}"
+                        class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Telepon <span class="text-red-500">*</span></label>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Telepon PIC <span class="text-red-500">*</span></label>
                     <input type="text" name="telepon" required maxlength="50"
                         value="{{ old('telepon', $jenis === 'hse-plan' && isset($hsePlan) ? $hsePlan->telepon : '') }}"
-                        placeholder="Nomor yang dipakai saat mengajukan"
+                        placeholder="Nomor telepon PIC yang dipakai saat mengajukan"
                         class="w-full border-gray-300 rounded-xl focus:border-inka-navy focus:ring-inka-navy text-sm">
                 </div>
                 <button type="submit" class="w-full px-5 py-2.5 rounded-xl bg-inka-navy text-white text-sm font-semibold hover:opacity-90 transition-opacity">

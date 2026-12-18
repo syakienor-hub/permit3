@@ -22,7 +22,7 @@ class PublicPermitStatusTest extends TestCase
         $permit = $this->makePermit(['status' => 'Review Staff', 'telepon' => '08123456789']);
 
         $this->post('/cek-permit', [
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08123456789',
         ])
             ->assertOk()
@@ -36,7 +36,7 @@ class PublicPermitStatusTest extends TestCase
         $permit = $this->makePermit(['status' => 'Active', 'telepon' => '0812-3456-789']);
 
         $this->post('/cek-permit', [
-            'no_permit' => strtolower($permit->no_permit),
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '+62 812 3456 789',
         ])
             ->assertOk()
@@ -49,19 +49,19 @@ class PublicPermitStatusTest extends TestCase
         $permit = $this->makePermit(['status' => 'Active', 'telepon' => '08123456789']);
 
         $this->post('/cek-permit', [
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08999999999',
         ])
-            ->assertSessionHasErrors('no_permit')
+            ->assertSessionHasErrors('tanggal_mulai')
             ->assertDontSee($permit->nama_pekerjaan);
     }
 
-    public function test_unknown_permit_number_is_rejected(): void
+    public function test_unknown_start_date_is_rejected(): void
     {
         $this->post('/cek-permit', [
-            'no_permit' => 'WP-2026-DEADBEEF',
+            'tanggal_mulai' => '2020-01-01',
             'telepon' => '08123456789',
-        ])->assertSessionHasErrors('no_permit');
+        ])->assertSessionHasErrors('tanggal_mulai');
     }
 
     public function test_cancelled_permit_shows_reason_and_cannot_be_cancelled_again(): void
@@ -74,7 +74,7 @@ class PublicPermitStatusTest extends TestCase
         ]);
 
         $this->post('/cek-permit', [
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08123456789',
         ])
             ->assertOk()
@@ -88,7 +88,7 @@ class PublicPermitStatusTest extends TestCase
         $permit = $this->makePermit(['status' => 'Active', 'telepon' => '08123456789']);
 
         $this->post('/cek-permit', [
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08123456789',
         ])
             ->assertOk()
@@ -100,9 +100,9 @@ class PublicPermitStatusTest extends TestCase
         $permit = $this->makePermit(['status' => 'Review Staff', 'telepon' => null]);
 
         $this->post('/cek-permit', [
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08123456789',
-        ])->assertSessionHasErrors('no_permit');
+        ])->assertSessionHasErrors('tanggal_mulai');
     }
 
     private function makePermit(array $attributes = []): Permit
@@ -116,6 +116,7 @@ class PublicPermitStatusTest extends TestCase
             'site' => 'Madiun',
             'divisi_pengaju' => 'Divisi Produksi',
             'telepon' => '08123456789',
+            'tanggal_mulai' => now()->toDateString(),
         ]);
 
         $permit->forceFill($attributes)->save();

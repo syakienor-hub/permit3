@@ -48,7 +48,7 @@ class PublicPermitPdfTest extends TestCase
 
         $this->post('/cek-status', [
             'jenis' => 'permit',
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08123456789',
         ])
             ->assertOk()

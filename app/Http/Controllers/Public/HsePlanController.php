@@ -152,20 +152,23 @@ class HsePlanController extends Controller
     public function statusShow(Request $request)
     {
         $validated = $request->validate([
-            'no_hse_plan' => 'required|string|max:50',
+            'tanggal_mulai' => 'required|date',
             'telepon' => 'required|string|max:50',
         ]);
 
-        $noHsePlan = strtoupper(trim($validated['no_hse_plan']));
+        $tanggal = \Carbon\Carbon::parse($validated['tanggal_mulai'])->toDateString();
         $phone = $this->normalizePhone($validated['telepon']);
 
-        $hsePlan = HsePlan::where('no_hse_plan', $noHsePlan)->first();
+        $hsePlan = HsePlan::whereDate('tanggal_mulai', $tanggal)
+            ->orderByDesc('id')
+            ->get()
+            ->first(fn (HsePlan $item) => $phone !== '' && $this->normalizePhone((string) $item->telepon) === $phone);
 
-        if (! $hsePlan || $phone === '' || $this->normalizePhone((string) $hsePlan->telepon) !== $phone) {
+        if (! $hsePlan) {
             return back()
-                ->withInput($request->only('no_hse_plan'))
+                ->withInput($request->only('tanggal_mulai', 'telepon'))
                 ->withErrors([
-                    'no_hse_plan' => 'Data HSE Plan tidak ditemukan. Periksa kembali nomor HSE Plan dan nomor telepon yang dipakai saat mengajukan.',
+                    'tanggal_mulai' => 'Data HSE Plan tidak ditemukan. Periksa kembali tanggal mulai pekerjaan dan nomor telepon PIC yang dipakai saat mengajukan.',
                 ]);
         }
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Permit;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 
@@ -15,24 +16,28 @@ class PermitStatusController extends Controller
         return view('public.permits.status');
     }
 
-    /** Cari permit berdasarkan nomor permit + nomor telepon pemohon. */
+    /** Cari permit berdasarkan tanggal mulai pekerjaan + nomor telepon PIC. */
     public function show(Request $request)
     {
         $validated = $request->validate([
-            'no_permit' => 'required|string|max:50',
-            'telepon'   => 'required|string|max:50',
+            'tanggal_mulai' => 'required|date',
+            'telepon'       => 'required|string|max:50',
         ]);
 
-        $noPermit = strtoupper(trim($validated['no_permit']));
+        $tanggalMulai = $validated['tanggal_mulai'];
+        $tanggal = Carbon::parse($tanggalMulai)->toDateString();
         $phone = $this->normalizePhone($validated['telepon']);
 
-        $permit = Permit::where('no_permit', $noPermit)->first();
+        $permit = Permit::whereDate('tanggal_mulai', $tanggal)
+            ->orderByDesc('id')
+            ->get()
+            ->first(fn (Permit $item) => $phone !== '' && $this->normalizePhone((string) $item->telepon) === $phone);
 
-        if (! $permit || $phone === '' || $this->normalizePhone((string) $permit->telepon) !== $phone) {
+        if (! $permit) {
             return back()
-                ->withInput($request->only('no_permit'))
+                ->withInput($request->only('tanggal_mulai', 'telepon'))
                 ->withErrors([
-                    'no_permit' => 'Data permit tidak ditemukan. Periksa kembali nomor permit dan nomor telepon yang dipakai saat mengajukan.',
+                    'tanggal_mulai' => 'Data permit tidak ditemukan. Periksa kembali tanggal mulai pekerjaan dan nomor telepon PIC yang dipakai saat mengajukan.',
                 ]);
         }
 

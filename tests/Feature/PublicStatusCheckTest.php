@@ -26,7 +26,7 @@ class PublicStatusCheckTest extends TestCase
 
         $this->post('/cek-status', [
             'jenis' => 'permit',
-            'no_permit' => strtolower($permit->no_permit),
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '+62 812 3456 789',
         ])
             ->assertOk()
@@ -40,7 +40,7 @@ class PublicStatusCheckTest extends TestCase
 
         $this->post('/cek-status', [
             'jenis' => 'hse-plan',
-            'no_hse_plan' => strtolower($hsePlan->no_hse_plan),
+            'tanggal_mulai' => $hsePlan->tanggal_mulai->toDateString(),
             'telepon' => '0812-3456-789',
         ])
             ->assertOk()
@@ -54,12 +54,12 @@ class PublicStatusCheckTest extends TestCase
 
         $this->post('/cek-status', [
             'jenis' => 'permit',
-            'no_permit' => $permit->no_permit,
+            'tanggal_mulai' => $permit->tanggal_mulai->toDateString(),
             'telepon' => '08999999999',
         ])
             ->assertRedirect('/cek-status?jenis=permit')
-            ->assertSessionHasErrors('no_permit')
-            ->assertSessionHasInput('no_permit', $permit->no_permit);
+            ->assertSessionHasErrors('tanggal_mulai')
+            ->assertSessionHasInput('tanggal_mulai', $permit->tanggal_mulai->toDateString());
     }
 
     private function makePermit(array $attributes = []): Permit
@@ -73,6 +73,7 @@ class PublicStatusCheckTest extends TestCase
             'site' => 'Madiun',
             'divisi_pengaju' => 'Divisi Produksi',
             'telepon' => '08123456789',
+            'tanggal_mulai' => now()->toDateString(),
         ]);
 
         $permit->forceFill($attributes)->save();

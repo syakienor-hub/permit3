@@ -107,7 +107,7 @@ class HsePlanTest extends TestCase
         $hsePlan = $this->makeHsePlan(['telepon' => '08123456789']);
 
         $this->post('/cek-hse-plan', [
-            'no_hse_plan' => strtolower($hsePlan->no_hse_plan),
+            'tanggal_mulai' => $hsePlan->tanggal_mulai->toDateString(),
             'telepon' => '+62 812 3456 789',
         ])
             ->assertOk()
@@ -120,9 +120,9 @@ class HsePlanTest extends TestCase
         $hsePlan = $this->makeHsePlan(['telepon' => '08123456789']);
 
         $this->post('/cek-hse-plan', [
-            'no_hse_plan' => $hsePlan->no_hse_plan,
+            'tanggal_mulai' => $hsePlan->tanggal_mulai->toDateString(),
             'telepon' => '08999999999',
-        ])->assertSessionHasErrors('no_hse_plan');
+        ])->assertSessionHasErrors('tanggal_mulai');
     }
 
     public function test_manager_can_view_hse_plan_list_and_detail(): void
