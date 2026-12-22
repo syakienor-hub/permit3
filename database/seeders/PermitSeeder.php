@@ -95,7 +95,7 @@ class PermitSeeder extends Seeder
             );
         }
 
-        $this->command->info('PermitSeeder: seluruh data permit lama dihapus, ' . count($permits) . ' data permit baru (semua status) berhasil dibuat.');
+        $this->command->info('PermitSeeder: seluruh data permit lama dihapus, ' . count($permits) . ' data permit baru berhasil dibuat.');
     }
 
     private function permits(): array
@@ -148,54 +148,6 @@ class PermitSeeder extends Seeder
                 'tindakan_pencegahan' => ['penopang_galian', 'barikade_polisi', 'rambu_rambu'],
                 'apd' => ['helm', 'sepatu', 'rompi', 'sarung_tangan'],
                 'submitted_at' => null,
-            ]),
-            $this->permit([
-                'site' => 'Madiun',
-                'tipe' => 'Eksternal',
-                'divisi_pengaju' => 'Divisi Produksi',
-                'nama_pekerjaan' => 'Overhaul Rangka Kereta di Gedung Perakitan',
-                'kontraktor' => 'PT Sinar Baja Perkasa',
-                'lokasi' => 'Gedung Perakitan, Bay 2',
-                'penanggung_jawab' => 'Dedi Kurniawan',
-                'telepon' => '081234567803',
-                'perusahaan' => 'PT Sinar Baja Perkasa',
-                'tanggal_mulai' => Carbon::now()->addDays(2),
-                'tanggal_selesai' => Carbon::now()->addDays(5),
-                'status' => 'Submitted',
-                'klasifikasi_pekerjaan' => ['panas'],
-                'daftar_pekerja' => ['engineer' => 1, 'welder' => 3, 'helper' => 2],
-                'peralatan_kerja' => [
-                    ['alat' => 'Mesin Las SMAW', 'jumlah_alat' => '3', 'material' => 'Elektroda', 'jumlah_material' => '20 kg'],
-                    ['alat' => 'Gerinda Tangan', 'jumlah_alat' => '2', 'material' => 'Plat Baja', 'jumlah_material' => '8 lembar'],
-                ],
-                'bahaya_pekerjaan' => ['percikan_panas', 'bahaya_kebakaran', 'bising'],
-                'tindakan_pencegahan' => ['media_penghalang_api', 'penyediaan_pemadam', 'safety_briefing'],
-                'apd' => ['helm', 'kaca_mata', 'sarung_tangan', 'baju_pelindung', 'sepatu', 'ear_plug'],
-                'submitted_at' => Carbon::now()->subHours(2),
-            ]),
-            $this->permit([
-                'site' => 'Banyuwangi',
-                'tipe' => 'Internal',
-                'divisi_pengaju' => 'Divisi Pemeliharaan',
-                'nama_pekerjaan' => 'Pembersihan Bak Penampungan Air Proses',
-                'kontraktor' => 'CV Ruang Terbatas Teknik',
-                'lokasi' => 'Bak Penampungan, Area Utilitas',
-                'penanggung_jawab' => 'Hendra Wijaya',
-                'telepon' => '081234567807',
-                'perusahaan' => 'CV Ruang Terbatas Teknik',
-                'tanggal_mulai' => Carbon::now()->addDay(),
-                'tanggal_selesai' => Carbon::now()->addDays(3),
-                'status' => 'Submitted',
-                'klasifikasi_pekerjaan' => ['ruang_terbatas'],
-                'daftar_pekerja' => ['engineer' => 1, 'operator' => 2, 'helper' => 2],
-                'peralatan_kerja' => [
-                    ['alat' => 'Pompa Celup', 'jumlah_alat' => '2', 'material' => 'Bahan Pembersih', 'jumlah_material' => '10 liter'],
-                    ['alat' => 'Blower Ventilasi', 'jumlah_alat' => '1', 'material' => 'Selang Air', 'jumlah_material' => '2 roll'],
-                ],
-                'bahaya_pekerjaan' => ['keracunan_gas', 'kekurangan_oksigen', 'terperosok'],
-                'tindakan_pencegahan' => ['pengujian_atmosfer', 'pengawas_luar', 'safety_briefing'],
-                'apd' => ['helm', 'masker', 'sarung_tangan', 'sepatu', 'rompi', 'tali_sabuk'],
-                'submitted_at' => Carbon::now()->subHours(6),
             ]),
             $this->permit([
                 'site' => 'Madiun',
