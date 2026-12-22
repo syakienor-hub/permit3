@@ -485,27 +485,35 @@ class HsePlanTest extends TestCase
         Storage::disk('local')->assertExists($sertifikat->file_path);
     }
 
-    public function test_hse_plan_seeder_creates_five_varied_examples(): void
+    public function test_hse_plan_seeder_creates_ten_varied_examples(): void
     {
         Storage::fake('local');
         User::factory()->create(['role' => 'manager']);
 
         $this->seed(HsePlanSeeder::class);
 
-        $this->assertSame(5, HsePlan::count());
+        $this->assertSame(10, HsePlan::count());
         $this->assertEqualsCanonicalizing(
             [
                 HsePlan::STATUS_REVIEW,
                 HsePlan::STATUS_REVIEW,
                 HsePlan::STATUS_APPROVED,
-                HsePlan::STATUS_REJECTED,
                 HsePlan::STATUS_APPROVED,
+                HsePlan::STATUS_REJECTED,
+                HsePlan::STATUS_REJECTED,
+                HsePlan::STATUS_REVISION,
+                HsePlan::STATUS_REVISION,
+                HsePlan::STATUS_CLOSED,
+                HsePlan::STATUS_CLOSED,
             ],
             HsePlan::pluck('status')->all()
         );
-        $this->assertSame(5, HsePlan::has('documents')->count());
+        $this->assertSame(10, HsePlan::has('documents')->count());
+        $this->assertSame(4, HsePlan::whereNotNull('manager_signature')->count());
+        $this->assertEqualsCanonicalizing(['Madiun', 'Banyuwangi'], HsePlan::query()->distinct()->pluck('site')->all());
         $this->assertDatabaseHas('hse_plans', ['no_hse_plan' => '001/HSEPLAN/HSE/' . date('Y')]);
         $this->assertDatabaseHas('hse_plans', ['no_hse_plan' => '005/HSEPLAN/HSE/' . date('Y')]);
+        $this->assertDatabaseHas('hse_plans', ['no_hse_plan' => '010/HSEPLAN/HSE/' . date('Y')]);
     }
 
     private function validPayload(): array

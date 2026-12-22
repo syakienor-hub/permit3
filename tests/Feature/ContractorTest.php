@@ -198,16 +198,28 @@ class ContractorTest extends TestCase
     {
         $this->seed(ContractorSeeder::class);
 
-        $this->assertSame(8, Contractor::count());
+        $this->assertSame(14, Contractor::count());
         $this->assertSame(3, Contractor::where('status', Contractor::STATUS_WAITING)->count());
-        $this->assertSame(5, Contractor::where('status', Contractor::STATUS_FINAL)->count());
-        $this->assertSame(5, Contractor::whereNotNull('hse_plan_id')->count());
-        $this->assertSame(2, Contractor::whereHas('documents', fn ($q) => $q->where('jenis', 'hse_plan_existing'))->count());
-        $this->assertSame(3, Contractor::whereHas('documents', fn ($q) => $q->where('jenis', 'hse_plan_generated'))->count());
-        $this->assertSame(6, Contractor::query()->distinct()->count('jenis_pekerjaan'));
+        $this->assertSame(2, Contractor::where('status', Contractor::STATUS_FORM_SUBMITTED)->count());
+        $this->assertSame(5, Contractor::where('status', Contractor::STATUS_REVIEW)->count());
+        $this->assertSame(2, Contractor::where('status', Contractor::STATUS_FINAL)->count());
+        $this->assertSame(2, Contractor::where('status', Contractor::STATUS_CLOSED)->count());
+        $this->assertSame(7, Contractor::where('approval_status', Contractor::APPROVAL_PENDING)->count());
+        $this->assertSame(2, Contractor::where('approval_status', Contractor::APPROVAL_ON_HOLD)->count());
+        $this->assertSame(2, Contractor::where('approval_status', Contractor::APPROVAL_APPROVED)->count());
+        $this->assertSame(3, Contractor::where('approval_status', Contractor::APPROVAL_INACTIVE)->count());
+        $this->assertSame(11, Contractor::whereNotNull('hse_plan_id')->count());
+        $this->assertSame(6, Contractor::whereHas('documents', fn ($q) => $q->where('jenis', 'hse_plan_existing'))->count());
+        $this->assertSame(1, Contractor::whereHas('documents', fn ($q) => $q->where('jenis', 'hse_plan_generated'))->count());
+        $this->assertSame(8, Contractor::query()->distinct()->count('jenis_pekerjaan'));
         $this->assertEqualsCanonicalizing(['Madiun', 'Banyuwangi'], Contractor::query()->distinct()->pluck('site')->all());
-        $this->assertSame(5, HsePlan::where('status', HsePlan::STATUS_APPROVED)->count());
-        $this->assertSame(0, HsePlan::whereNotNull('manager_signature')->count());
+        $this->assertSame(11, HsePlan::count());
+        $this->assertSame(5, HsePlan::where('status', HsePlan::STATUS_REVIEW)->count());
+        $this->assertSame(2, HsePlan::where('status', HsePlan::STATUS_APPROVED)->count());
+        $this->assertSame(1, HsePlan::where('status', HsePlan::STATUS_REJECTED)->count());
+        $this->assertSame(1, HsePlan::where('status', HsePlan::STATUS_REVISION)->count());
+        $this->assertSame(2, HsePlan::where('status', HsePlan::STATUS_CLOSED)->count());
+        $this->assertSame(4, HsePlan::whereNotNull('manager_signature')->count());
         $this->assertGreaterThan(0, ContractorDocument::count());
     }
 

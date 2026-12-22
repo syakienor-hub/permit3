@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\WorkInspection;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class WorkInspectionSeeder extends Seeder
 {
@@ -32,6 +33,8 @@ class WorkInspectionSeeder extends Seeder
 
     public function run(): void
     {
+        DB::table('work_inspections')->delete();
+
         $managerId = User::where('role', 'manager')->value('id');
         $managerName = 'Dimas Ali Akbar';
 
@@ -58,7 +61,7 @@ class WorkInspectionSeeder extends Seeder
             );
         }
 
-        $this->command->info('WorkInspectionSeeder: 4 daftar periksa izin berhasil dibuat (menunggu, review manager, disetujui, ditolak).');
+        $this->command->info('WorkInspectionSeeder: seluruh data lama dihapus, 4 daftar periksa izin berhasil dibuat (menunggu, review manager, disetujui, ditolak).');
     }
 
     private function answers(array $na, array $nok): array
