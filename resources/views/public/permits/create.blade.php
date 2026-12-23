@@ -623,11 +623,11 @@
                 '<div class="doc-entry p-4 border border-gray-100 rounded-xl space-y-3" id="doc-' + idx + '">'
                 + '<div class="flex items-center justify-between"><p class="text-sm font-semibold text-gray-600">Dokumen ' + (idx + 1) + '</p>'
                 + '<button type="button" onclick="removeDocument(' + idx + ')" class="text-sm text-red-500 hover:underline">Hapus</button></div>'
-                + '<div><label class="form-label">Nama Dokumen <span class="text-red-500">*</span></label>'
+                + '<div><label class="form-label">Nama Dokumen</label>'
                 + '<input type="text" name="dokumen[' + idx + '][nama]" class="form-input" placeholder="Contoh: HIRADC" required></div>'
-                + '<div><label class="form-label">Deskripsi <span class="text-red-500">*</span></label>'
+                + '<div><label class="form-label">Deskripsi</label>'
                 + '<textarea name="dokumen[' + idx + '][deskripsi]" class="form-input" rows="2" placeholder="Deskripsi singkat..." required></textarea></div>'
-                + '<div><label class="form-label">File <span class="text-red-500">*</span></label>'
+                + '<div><label class="form-label">File</label>'
                 + '<input type="file" name="dokumen[' + idx + '][file]" class="form-input" required>'
                 + '<p class="text-xs text-gray-400 mt-1">Maks 10MB. PDF, gambar, Office.</p></div></div>');
             docCount++;
