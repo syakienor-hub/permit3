@@ -94,51 +94,47 @@
 
     <!-- B. INFORMASI -->
     <div class="section-header">B. INFORMASI PEKERJAAN</div>
-    <table style="margin-bottom: 4px; border-bottom: none;">
-        <tr>
-            <td width="55%" style="padding: 0; border: none; border-right: 1px solid #000;">
-                <table style="border: none; width: 100%;">
-                    <table style="border: none;"> 
-                        <table style="border: none;">
-                            <tr><td width="40%" style="border: none;">Pekerjaan</td><td style="border: none;">: {{ $permit->nama_pekerjaan }}</td></tr>
-                            <tr><td style="border: none;">Site</td><td style="border: none;">: {{ $permit->site ?? 'Madiun' }}</td></tr>
-                            <tr><td style="border: none;">Lokasi</td><td style="border: none;">: {{ $permit->lokasi }}</td></tr>
-                            <tr><td style="border: none;">Manager / Penanggung Jawab</td><td style="border: none;">: {{ $permit->penanggung_jawab }}</td></tr>
-                            <tr><td style="border: none;">No. Telepon PIC</td><td style="border: none;">: {{ $permit->telepon }}</td></tr>
-                            <tr><td style="border: none;">Perusahaan</td><td style="border: none;">: {{ $permit->kontraktor }}</td></tr>
-                        </table>
-                    </table>
-                </table>
-            </td>
-            <td width="45%" style="padding: 0; border: none;">
-                @php
-                    $dp = is_string($permit->daftar_pekerja) ? json_decode($permit->daftar_pekerja, true) : ($permit->daftar_pekerja ?? []);
-                    $pList = [
-                        ['engineer', 'Engineer'],
-                        ['operator_alat_berat', 'Operator Alat Berat'],
-                        ['teknisi_listrik', 'Teknisi Listrik'],
-                        ['mekanik', 'Mekanik'],
-                        ['welder', 'Welder'],
-                        ['operator', 'Operator'],
-                        ['tukang_bangunan', 'Tukang Bangunan'],
-                        ['tukang_kayu', 'Tukang Kayu'],
-                        ['helper', 'Helper']
-                    ];
-                @endphp
-                <table style="border: none;">
-                    <tr>
-                        <th width="80%" style="background-color: #ccc; border: none; border-bottom: 1px solid #000; border-right: 1px solid #000;">Daftar Pekerjaan</th>
-                        <th width="20%" style="background-color: #ccc; border: none; border-bottom: 1px solid #000; border-right: 1px solid #000;">Jumlah</th>
-                    </tr>
-                    @foreach($pList as $p)
-                        <tr>
-                            <td style="border: none; border-bottom: 1px solid #000; border-right: 1px solid #000; padding: 2px 4px;">{{ $p[1] }}</td>
-                            <td class="text-center" style="border: none; border-bottom: 1px solid #000; border-right: 1px solid #000; padding: 2px 4px;">{{ $dp[$p[0]] ?? '' }}</td>
-                        </tr>
-                    @endforeach
-                </table>
-            </td>
-        </tr>
+    @php
+        $infoRows = [
+            ['Pekerjaan', $permit->nama_pekerjaan],
+            ['Site', $permit->site ?? 'Madiun'],
+            ['Lokasi', $permit->lokasi],
+            ['Manager / Penanggung Jawab', $permit->penanggung_jawab],
+            ['No. Telepon PIC', $permit->telepon],
+            ['Perusahaan', $permit->kontraktor],
+        ];
+        $dp = is_string($permit->daftar_pekerja) ? json_decode($permit->daftar_pekerja, true) : ($permit->daftar_pekerja ?? []);
+        $pList = [
+            ['engineer', 'Engineer'],
+            ['operator_alat_berat', 'Operator Alat Berat'],
+            ['teknisi_listrik', 'Teknisi Listrik'],
+            ['mekanik', 'Mekanik'],
+            ['welder', 'Welder'],
+            ['operator', 'Operator'],
+            ['tukang_bangunan', 'Tukang Bangunan'],
+            ['tukang_kayu', 'Tukang Kayu'],
+            ['helper', 'Helper']
+        ];
+        $bRows = max(count($infoRows), count($pList) + 1);
+        $infoRows = array_pad($infoRows, $bRows, ['', '']);
+    @endphp
+    <table style="margin-bottom: 4px; table-layout: fixed;">
+        @for($i = 0; $i < $bRows; $i++)
+            <tr>
+                <td width="25%" class="font-bold" style="background-color: #f2f2f2; padding: 2px 4px;">{{ $infoRows[$i][0] }}</td>
+                <td width="30%" style="padding: 2px 4px;">{{ $infoRows[$i][1] }}</td>
+                @if($i === 0)
+                    <th width="30%" style="background-color: #ccc;">Daftar Pekerjaan</th>
+                    <th width="15%" style="background-color: #ccc;">Jumlah</th>
+                @elseif(isset($pList[$i - 1]))
+                    <td style="padding: 2px 4px;">{{ $pList[$i - 1][1] }}</td>
+                    <td class="text-center" style="padding: 2px 4px;">{{ $dp[$pList[$i - 1][0]] ?? '' }}</td>
+                @else
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                @endif
+            </tr>
+        @endfor
     </table>
     <!-- PERALATAN KERJA -->
     <table style="margin-bottom: 4px;">
