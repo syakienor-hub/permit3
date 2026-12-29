@@ -79,7 +79,7 @@ class CloseExpiredPermitsTest extends TestCase
             'nama_pekerjaan' => 'Pekerjaan Tanpa Tanggal',
             'kontraktor'     => 'PT Contoh Kontraktor',
             'lokasi'         => 'Area Produksi',
-        ])->assertSessionHasErrors(['tanggal_mulai', 'tanggal_selesai']);
+        ])->assertSessionHasErrors(['tanggal_mulai', 'tanggal_selesai', 'jam_mulai', 'jam_selesai']);
 
         $this->assertSame(0, Permit::count());
     }

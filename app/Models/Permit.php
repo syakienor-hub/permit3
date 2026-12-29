@@ -32,6 +32,8 @@ class Permit extends Model
         'perusahaan',
         'tanggal_mulai',
         'tanggal_selesai',
+        'jam_mulai',
+        'jam_selesai',
         'klasifikasi_pekerjaan',
         'daftar_pekerja',
         'peralatan_kerja',

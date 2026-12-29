@@ -174,6 +174,8 @@
                         'No. Telepon PIC'   => $permit->telepon,
                         'Tanggal Mulai'     => $permit->tanggal_mulai?->format('d/m/Y'),
                         'Tanggal Selesai'   => $permit->tanggal_selesai?->format('d/m/Y'),
+                        'Jam Mulai'         => $permit->jam_mulai,
+                        'Jam Berakhir'      => $permit->jam_selesai,
                     ];
                 @endphp
                 @foreach($info as $label => $value)

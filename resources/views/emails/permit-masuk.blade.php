@@ -58,8 +58,10 @@
                                 <td style="padding:10px 14px;background:#f8fafc;color:#64748b;">Periode</td>
                                 <td style="padding:10px 14px;">
                                     {{ $permit->tanggal_mulai ? \Carbon\Carbon::parse($permit->tanggal_mulai)->format('d M Y') : '-' }}
+                                    @if($permit->jam_mulai) {{ $permit->jam_mulai }} @endif
                                     &ndash;
                                     {{ $permit->tanggal_selesai ? \Carbon\Carbon::parse($permit->tanggal_selesai)->format('d M Y') : '-' }}
+                                    @if($permit->jam_selesai) {{ $permit->jam_selesai }} @endif
                                 </td>
                             </tr>
                             <tr>

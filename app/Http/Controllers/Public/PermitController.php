@@ -34,6 +34,8 @@ class PermitController extends Controller
             'telepon'          => 'nullable|string|max:50',
             'tanggal_mulai'    => 'required|date',
             'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
+            'jam_mulai'        => ['required', 'regex:/^([01][0-9]|2[0-3]):[0-5][0-9]$/'],
+            'jam_selesai'      => ['required', 'regex:/^([01][0-9]|2[0-3]):[0-5][0-9]$/'],
             'tanda_tangan'     => 'nullable|string',
         ]);
 
@@ -64,6 +66,8 @@ class PermitController extends Controller
                 'telepon'               => $request->telepon,
                 'tanggal_mulai'         => $request->tanggal_mulai,
                 'tanggal_selesai'       => $request->tanggal_selesai,
+                'jam_mulai'             => $request->jam_mulai,
+                'jam_selesai'           => $request->jam_selesai,
                 'klasifikasi_pekerjaan' => $request->input('klasifikasi_pekerjaan', []),
                 'daftar_pekerja'        => $request->input('daftar_pekerja', []),
                 'peralatan_kerja'       => $request->input('peralatan_kerja', []),

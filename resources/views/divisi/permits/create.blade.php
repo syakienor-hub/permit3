@@ -200,6 +200,14 @@
                         <label class="form-label">Tanggal Selesai <span class="text-red-500">*</span></label>
                         <input type="date" name="tanggal_selesai" class="form-input" required>
                     </div>
+                    <div>
+                        <label class="form-label">Jam Mulai (24 jam) <span class="text-red-500">*</span></label>
+                        <x-time-picker name="jam_mulai" required />
+                    </div>
+                    <div>
+                        <label class="form-label">Jam Berakhir (24 jam) <span class="text-red-500">*</span></label>
+                        <x-time-picker name="jam_selesai" required />
+                    </div>
                 </div>
 
                 {{-- Daftar Pekerja --}}
@@ -685,6 +693,8 @@
             const telp   = fd.get('telepon') || '—';
             const tgl1   = fd.get('tanggal_mulai') || '—';
             const tgl2   = fd.get('tanggal_selesai') || '—';
+            const jam1   = fd.get('jam_mulai') || '—';
+            const jam2   = fd.get('jam_selesai') || '—';
 
             html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-base">
                 <div><p class="text-sm text-gray-400">Nama Pekerjaan</p><p class="font-medium text-gray-800">${namaP}</p></div>
@@ -693,6 +703,7 @@
                 <div><p class="text-sm text-gray-400">Penanggung Jawab</p><p class="font-medium text-gray-800">${pic}</p></div>
                 <div><p class="text-sm text-gray-400">No. Telepon PIC</p><p class="font-medium text-gray-800">${telp}</p></div>
                 <div><p class="text-sm text-gray-400">Tanggal</p><p class="font-medium text-gray-800">${tgl1} s/d ${tgl2}</p></div>
+                <div><p class="text-sm text-gray-400">Jam</p><p class="font-medium text-gray-800">${jam1} s/d ${jam2}</p></div>
             </div>`;
 
             const bahaya = fd.getAll('bahaya_pekerjaan[]');

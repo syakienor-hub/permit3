@@ -193,6 +193,14 @@
                         <input type="date" name="tanggal_selesai" class="form-input @error('tanggal_selesai') error @enderror"
                             value="{{ old('tanggal_selesai', $permit->tanggal_selesai?->format('Y-m-d')) }}">
                     </div>
+                    <div>
+                        <label class="form-label">Jam Mulai (24 jam)</label>
+                        <x-time-picker name="jam_mulai" :value="$permit->jam_mulai" />
+                    </div>
+                    <div>
+                        <label class="form-label">Jam Berakhir (24 jam)</label>
+                        <x-time-picker name="jam_selesai" :value="$permit->jam_selesai" />
+                    </div>
                 </div>
 
                 {{-- Daftar Pekerja --}}

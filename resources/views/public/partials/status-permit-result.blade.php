@@ -46,8 +46,8 @@
             <div><span class="text-gray-400">Site:</span> <span class="font-semibold text-gray-700">{{ $permit->site ?? '-' }}</span></div>
             <div><span class="text-gray-400">Kontraktor:</span> <span class="font-semibold text-gray-700">{{ $permit->kontraktor }}</span></div>
             <div><span class="text-gray-400">Divisi:</span> <span class="font-semibold text-gray-700">{{ $permit->divisi_pengaju ?? '-' }}</span></div>
-            <div><span class="text-gray-400">Mulai:</span> <span class="font-semibold text-gray-700">{{ $permit->tanggal_mulai?->format('d/m/Y') ?? '-' }}</span></div>
-            <div><span class="text-gray-400">Selesai:</span> <span class="font-semibold text-gray-700">{{ $permit->tanggal_selesai?->format('d/m/Y') ?? '-' }}</span></div>
+            <div><span class="text-gray-400">Mulai:</span> <span class="font-semibold text-gray-700">{{ $permit->tanggal_mulai?->format('d/m/Y') ?? '-' }}{{ $permit->jam_mulai ? ' ' . $permit->jam_mulai : '' }}</span></div>
+            <div><span class="text-gray-400">Selesai:</span> <span class="font-semibold text-gray-700">{{ $permit->tanggal_selesai?->format('d/m/Y') ?? '-' }}{{ $permit->jam_selesai ? ' ' . $permit->jam_selesai : '' }}</span></div>
         </div>
     </div>
 

@@ -59,6 +59,8 @@ class PermitNumberGenerationTest extends TestCase
             'lokasi'         => 'Area Produksi',
             'tanggal_mulai'  => now()->toDateString(),
             'tanggal_selesai' => now()->addDays(3)->toDateString(),
+            'jam_mulai'      => '08:00',
+            'jam_selesai'    => '17:00',
             'action'         => 'draft',
         ];
     }
